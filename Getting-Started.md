@@ -33,3 +33,17 @@ powerview domain.local/user:'Password123!' --dc-ip 10.10.10.10 --use-gc
 ```
 powerview domain.local/user:'Password123!' --dc-ip 10.10.10.10 --use-gc-ldaps
 ```
+
+- `-H` (Pass the hash)
+
+```
+powerview range.local/Administrator -H "b38ff50264b74508085d82c69794a4d8" --dc-ip 192.168.68.180
+```
+
+- `--aes-key` 
+
+```
+
+```
+
+- ``
