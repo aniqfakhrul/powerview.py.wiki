@@ -59,7 +59,7 @@ Update soon
 
 ### Others
 
-- `--debug`
+- `--debug` (Enable debug output)
 
 ```c
 # Commands
@@ -72,4 +72,14 @@ DEBUG:root:Connecting to 10.10.10.10 Port: 636, SSL: True
 DEBUG:root:LDAP Signing NOT Enforced!
 DEBUG:root:Bind SUCCESS!
 DEBUG:root:[Get-Domain] LDAP search filter: (objectClass=domain)
+```
+
+- `--version`
+
+```c
+# Commands
+powerview --version
+
+# Sample Output
+Powerview.py v1.5.7 (2022) - by Aniq Fakhrul (ch4rm)
 ```
