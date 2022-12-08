@@ -56,3 +56,20 @@ export KRB5CCNAME=user.ccache
 # Commands
 Update soon
 ```
+
+### Others
+
+- `--debug`
+
+```c
+# Commands
+powerview domain.local/user:'Password123!' --dc-ip 10.10.10.10 --debug
+
+# Sample Output
+DEBUG:root:Impacket Library Installation Path: /usr/local/lib/python3.9/dist-packages/impacket
+DEBUG:root:No protocol provided. Trying LDAPS
+DEBUG:root:Connecting to 10.10.10.10 Port: 636, SSL: True
+DEBUG:root:LDAP Signing NOT Enforced!
+DEBUG:root:Bind SUCCESS!
+DEBUG:root:[Get-Domain] LDAP search filter: (objectClass=domain)
+```
