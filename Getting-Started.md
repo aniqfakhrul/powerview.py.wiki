@@ -37,7 +37,7 @@ powerview domain.local/user:'Password123!' --dc-ip 10.10.10.10 --use-gc-ldaps
 - `-H` (Pass the hash)
 
 ```
-powerview range.local/Administrator -H "b38ff50264b74508085d82c69794a4d8" --dc-ip 192.168.68.180
+powerview domain.local/user -H "b38ff50264b74508085d82c69794a4d8" --dc-ip 10.10.10.10
 ```
 
 - `--aes-key` 
@@ -46,4 +46,13 @@ powerview range.local/Administrator -H "b38ff50264b74508085d82c69794a4d8" --dc-i
 
 ```
 
-- ``
+- `-k @ --kerberos` (Kerberos @ Pass the ccache)
+
+```
+# Steps to get .ccache
+impacket-getTGT -dc-ip 10.10.10.10 -hashes ":b38ff50264b74508085d82c69794a4d8" domain.local/user
+export KRB5CCNAME=user.ccache
+
+# Commands
+
+```
