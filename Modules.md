@@ -16,12 +16,21 @@ ConvertFrom-SID              Get-DomainDNSRecord          Get-DomainTrust       
 
 ### `Get-ADObject` 
 
-```
+```cs
+PV > Get-ADObject
+PV > Get-ADObject -Domain domain.local
+PV > Get-ADObject -Domain domain.local -Count
+PV > Get-ADObject -Identity user
+PV > Get-ADObject -Identity user -NoWrap
+PV > Get-ADObject -Select 1
+PV > Get-ADObject -Select cn
+PV > Get-ADObject -Properties cn
 ```
 
 ### `Get-CA` @ `Get-DomainCA` 
 
 ```
+PV > Get-ADObject
 ```
 
 ### `Get-CATemplate` 
@@ -38,8 +47,8 @@ PV > Get-Domain -Domain domain.local -Count
 PV > Get-Domain -Properties dc,name
 PV > Get-Domain -Select wellKnownObjects
 PV > Get-Domain -Select 1
-PV > Get-Domain -Select dc -Where 'dc contains RANGE'
-PV > Get-Domain -Select dc -Where 'dc not RANGE'
+PV > Get-Domain -Select dc -Where 'dc contains local'
+PV > Get-Domain -Select dc -Where 'dc not local'
 ```
 
 ### `Get-DomainComputer` @ `Get-NetComputer`
