@@ -14,6 +14,21 @@ Add-ObjectAcl                Get-DomainController         Get-DomainObjectOwner 
 ConvertFrom-SID              Get-DomainDNSRecord          Get-DomainTrust              Get-NetOU                    Remove-DomainComputer        Set-DomainDNSRecord 
 ```
 
+### `Get-ADObject` 
+
+```
+```
+
+### `Get-CA` @ `Get-DomainCA` 
+
+```
+```
+
+### `Get-CATemplate` 
+
+```
+```
+
 ### `Get-Domain` @ `Get-NetDomain`
 
 ```
@@ -27,4 +42,182 @@ PV > Get-Domain -Select dc -Where 'dc contains RANGE'
 PV > Get-Domain -Select dc -Where 'dc not RANGE'
 ```
 
-### `Get-Domain` @ ``
+### `Get-DomainComputer` @ `Get-NetComputer`
+
+```
+```
+
+### `Get-DomainController` @ `Get-NetDomainController`
+
+```
+```
+
+### `Get-DomainDNSRecord` 
+
+```
+```
+
+### `Get-DomainDNSZone` 
+
+```
+```
+
+### `Get-DomainGPO` @ `Get-NetGPO`
+
+```
+```
+
+### `Get-DomainGPOLocalGroup` 
+
+```
+```
+
+### `Get-DomainGroup` @ `Get-NetGroup`
+
+```
+```
+
+### `Get-DomainGroupMember` @ `Get-NetGroupmember`
+
+```
+```
+
+### `Get-DomainOU` @ `Get-NetOU`
+
+```
+```
+
+### `Get-DomainObject` 
+
+```
+```
+
+### `Get-DomainObjectAcl` @ `Get-ObjectAcl`
+
+```
+```
+
+### `Get-DomainObjectOwner` @ `Get-ObjectOwner`
+
+```
+```
+
+### `Get-DomainTrust` @ `Get-NetTrust`
+
+```
+```
+
+### `Get-DomainUser` @ `Get-NetUser`
+
+```
+```
+
+### `Get-GPOLocalGroup` 
+
+```
+```
+
+### `Get-NamedPipes` 
+
+```
+```
+
+### `Get-NamedPipes` 
+
+```
+```
+
+### `Get-Shares` @ `Get-NetShares`
+
+```
+```
+
+### `Add-ADComputer` 
+
+```
+```
+
+### `Add-ADUser` 
+
+```
+```
+
+### `Add-DomainComputer` 
+
+```
+```
+
+### `Add-DomainDNSRecord` 
+
+```
+```
+
+### `Add-DomainGroupMember` 
+
+```
+```
+
+### `Add-DomainObjectAcl` 
+
+```
+```
+
+### `Add-DomainUser` 
+
+```
+```
+
+### `Add-GroupMember` 
+
+```
+```
+
+### `Add-ObjectAcl` 
+
+```
+```
+
+### `Set-CATemplate` 
+
+```
+```
+
+### `Set-DomainCATemplate` 
+
+```
+```
+
+### `Set-DomainComputerPassword` 
+
+```
+```
+
+### `Set-DomainDNSRecord` 
+
+```
+```
+
+### `Set-DomainObject` 
+
+```
+```
+
+### `Set-DomainObjectOwner` 
+
+```
+```
+
+### `Set-DomainUserPassword` 
+
+```
+```
+
+### `Set-Object` 
+
+```
+```
+
+### `Set-ObjectOwner` 
+
+```
+```
