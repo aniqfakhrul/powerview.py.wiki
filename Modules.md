@@ -221,3 +221,74 @@ PV > Get-Domain -Select dc -Where 'dc not RANGE'
 
 ```
 ```
+
+### `Remove-ADComputer` 
+
+```
+```
+
+### `Remove-ADUser` 
+
+```
+```
+
+### `Remove-DomainComputer` 
+
+```
+```
+
+### `Remove-DomainDNSRecord` 
+
+```
+```
+
+### `Remove-DomainGroupMember` 
+
+```
+```
+
+### `Remove-DomainObjectAcl` 
+
+```
+```
+
+### `Remove-DomainUser` 
+
+```
+```
+
+### `Remove-GroupMember` 
+
+```
+```
+
+### `Remove-ObjectAcl` 
+
+```
+```
+
+### `Find-LocalAdminAccess` 
+
+```
+```
+
+### `ConvertFrom-SID` 
+
+```
+```
+
+### `Invoke-Kerberoast`
+
+```
+```
+
+### `clear`
+
+```
+```
+
+### `exit`
+
+```
+```
+
