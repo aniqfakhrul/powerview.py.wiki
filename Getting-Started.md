@@ -90,3 +90,15 @@ powerview --version
 # Sample Output
 Powerview.py v1.5.9 (2023) - by Aniq Fakhrul, Ali Radzali
 ```
+
+- Find all Domain Users with zero "badPwdCount" value (Can be use safely for password spraying)
+
+```
+Get-DomainUser -Where 'badPwdCount contains 0'
+```
+
+- View all kerberos users with their supported encryption types (Check if AES supported - Can be use with -Opsec)
+
+```
+Get-DomainUser -SPN -Select samaccountname,msDS-SupportedEncryptionTypes
+```
