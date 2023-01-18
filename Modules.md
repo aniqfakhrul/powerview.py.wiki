@@ -1,4 +1,4 @@
-### `Get-Domain` 
+### `Get-Domain` @ `Get-NetDomain`
 
 ```
 PV > Get-Domain
@@ -11,3 +11,4 @@ PV > Get-Domain -Select dc -Where 'dc contains RANGE'
 PV > Get-Domain -Select dc -Where 'dc not RANGE'
 ```
 
+### `Get-Domain` @ ``
