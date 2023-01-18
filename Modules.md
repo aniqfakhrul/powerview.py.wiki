@@ -1,6 +1,6 @@
 ### `Available Modules`
 
-```
+```cs
 PV > 
 Add-ADComputer               Find-LocalAdminAccess        Get-DomainDNSZone            Get-DomainUser               Get-NetShares                Remove-DomainDNSRecord       Set-DomainObject 
 Add-ADUser                   Get-ADObject                 Get-DomainGPO                Get-GPOLocalGroup            Get-NetTrust                 Remove-DomainGroupMember     Set-DomainObjectOwner 
@@ -29,8 +29,15 @@ PV > Get-ADObject -Properties cn
 
 ### `Get-CA` @ `Get-DomainCA` 
 
-```
-PV > Get-ADObject
+```cs
+PV > Get-DomainCA
+PV > Get-DomainCA -Domain domain.local
+PV > Get-DomainCA -Domain domain.local -Count
+PV > Get-DomainCA -Identity user
+PV > Get-DomainCA -Identity user -NoWrap
+PV > Get-DomainCA -Select 1
+PV > Get-DomainCA -Select cn
+PV > Get-DomainCA -Properties cn
 ```
 
 ### `Get-CATemplate` 
