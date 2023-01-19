@@ -169,7 +169,9 @@ PV > Get-DomainGPOLocalGroup -Domain domain.local
 -Count        -Domain       -GPLink       -Identity     -LDAPFilter   -NoWrap       -Properties   -Select       -Where
 
 # Examples
-
+PV > Get-DomainOU
+PV > Get-DomainOU -Domain domain.local
+PV > Get-DomainOU -GPLink "{6AC1786C-016F-11D2-945F-00C04fB984F9}"
 ```
 
 ### `Get-DomainObject` 
@@ -179,7 +181,9 @@ PV > Get-DomainGPOLocalGroup -Domain domain.local
 -Count        -Domain       -Identity     -LDAPFilter   -NoWrap       -Properties   -Select       -Where
 
 # Examples
-
+PV > Get-DomainObject
+PV > Get-DomainObject -Domain domain.local
+PV > Get-DomainObject -Identity user
 ```
 
 ### `Get-DomainObjectAcl` @ `Get-ObjectAcl`
@@ -190,7 +194,11 @@ PV > Get-DomainGPOLocalGroup -Domain domain.local
 -Domain               -NoWrap               -SecurityIdentifier   -Where
 
 # Examples
-
+PV > Get-DomainObjectAcl 
+PV > Get-DomainObjectAcl -Domain domain.local
+PV > Get-DomainObjectAcl -Identity user
+PV > Get-DomainObjectAcl -Identity user -ResolveGUIDs
+PV > Get-DomainObjectAcl -Identity user -SecurityIdentifier "S-1-5-11"
 ```
 
 ### `Get-DomainObjectOwner` @ `Get-ObjectOwner`
@@ -200,7 +208,10 @@ PV > Get-DomainGPOLocalGroup -Domain domain.local
 -Count        -Domain       -Identity     -NoWrap       -ResolveSID   -Select       -Where
 
 # Examples
-
+PV > Get-DomainObjectOwner 
+PV > Get-DomainObjectOwner -Domain domain.local
+PV > Get-DomainObjectOwner -Identity user
+PV > Get-DomainObjectOwner -Identity user -ResolveSID   
 ```
 
 ### `Get-DomainTrust` @ `Get-NetTrust`
@@ -222,7 +233,18 @@ PV > Get-DomainGPOLocalGroup -Domain domain.local
 -Count                -Identity             -PassNotRequired      -RBCD                 -TrustedToAuth
 
 # Examples
-
+PV > Get-DomainUser
+PV > Get-DomainUser -Identity user
+PV > Get-DomainUser -Identity user -Properties *
+PV > Get-DomainUser -AdminCount
+PV > Get-DomainUser -DisallowDelegation
+PV > Get-DomainUser -PreAuthNotRequired
+PV > Get-DomainUser -SPN
+PV > Get-DomainUser -Unconstrained
+PV > Get-DomainUser -PassNotRequired
+PV > Get-DomainUser -RBCD
+PV > Get-DomainUser -TrustedToAuth
+PV > Get-DomainUser -AllowDelegation
 ```
 
 ### `Get-GPOLocalGroup` 
@@ -232,7 +254,8 @@ PV > Get-DomainGPOLocalGroup -Domain domain.local
 -Count        -Domain       -Identity     -LDAPFilter   -NoWrap       -Select       -Where
 
 # Examples
-
+PV > Get-GPOLocalGroup 
+PV > Get-GPOLocalGroup -Domain domain.local
 ```
 
 ### `Get-NamedPipes` 
