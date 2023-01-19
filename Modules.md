@@ -14,16 +14,16 @@ Add-ObjectAcl                Get-DomainController         Get-DomainObjectOwner 
 ConvertFrom-SID              Get-DomainDNSRecord          Get-DomainTrust              Get-NetOU                    Remove-DomainComputer        Set-DomainDNSRecord 
 ```
 
-### `Get-ADObject` 
+### `Get-DomainObject` @ `Get-ADObject` 
 
 ```cs
 # Options
 -Count        -Domain       -Identity     -LDAPFilter   -NoWrap       -Properties   -Select       -Where
 
 # Examples
-PV > Get-ADObject
-PV > Get-ADObject -Domain domain.local
-PV > Get-ADObject -Identity user
+PV > Get-DomainObject
+PV > Get-DomainObject -Domain domain.local
+PV > Get-DomainObject -Identity user
 ```
 
 ### `Get-DomainCA` @ `Get-CA` 
@@ -130,7 +130,7 @@ PV > Get-DomainGPO -Domain domain.local
 PV > Get-DomainGPO -Identity "{31B2F340-016D-11D2-945F-00C04FB984F9}"
 ```
 
-### `Get-DomainGPOLocalGroup` 
+### `Get-DomainGPOLocalGroup` @ `Get-GPOLocalGroup` 
 
 ```cs
 # Options
@@ -172,18 +172,6 @@ PV > Get-DomainGPOLocalGroup -Domain domain.local
 PV > Get-DomainOU
 PV > Get-DomainOU -Domain domain.local
 PV > Get-DomainOU -GPLink "{6AC1786C-016F-11D2-945F-00C04fB984F9}"
-```
-
-### `Get-DomainObject` 
-
-```cs
-# Options
--Count        -Domain       -Identity     -LDAPFilter   -NoWrap       -Properties   -Select       -Where
-
-# Examples
-PV > Get-DomainObject
-PV > Get-DomainObject -Domain domain.local
-PV > Get-DomainObject -Identity user
 ```
 
 ### `Get-DomainObjectAcl` @ `Get-ObjectAcl`
@@ -245,17 +233,6 @@ PV > Get-DomainUser -PassNotRequired
 PV > Get-DomainUser -RBCD
 PV > Get-DomainUser -TrustedToAuth
 PV > Get-DomainUser -AllowDelegation
-```
-
-### `Get-GPOLocalGroup` 
-
-```cs
-# Options
--Count        -Domain       -Identity     -LDAPFilter   -NoWrap       -Select       -Where
-
-# Examples
-PV > Get-GPOLocalGroup 
-PV > Get-GPOLocalGroup -Domain domain.local
 ```
 
 ### `Get-NamedPipes` 
