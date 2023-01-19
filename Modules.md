@@ -17,32 +17,33 @@ ConvertFrom-SID              Get-DomainDNSRecord          Get-DomainTrust       
 ### `Get-ADObject` 
 
 ```cs
+# Options
+-Count        -Domain       -Identity     -LDAPFilter   -NoWrap       -Properties   -Select       -Where
+
+# Examples
 PV > Get-ADObject
 PV > Get-ADObject -Domain domain.local
-PV > Get-ADObject -Domain domain.local -Count
 PV > Get-ADObject -Identity user
-PV > Get-ADObject -Identity user -NoWrap
-PV > Get-ADObject -Select 1
-PV > Get-ADObject -Select cn
-PV > Get-ADObject -Properties cn
 ```
 
 ### `Get-CA` @ `Get-DomainCA` 
 
 ```cs
 PV > Get-DomainCA
-PV > Get-DomainCA -Domain domain.local
+PV > Get-DomainCA -Domain domain.local -NoWrap
 PV > Get-DomainCA -Domain domain.local -Count
-PV > Get-DomainCA -Identity user
-PV > Get-DomainCA -Identity user -NoWrap
-PV > Get-DomainCA -Select 1
-PV > Get-DomainCA -Select cn
-PV > Get-DomainCA -Properties cn
 ```
 
 ### `Get-CATemplate` 
 
 ```
+PV > Get-CATemplate
+PV > Get-CATemplate -Domain domain.local -NoWrap
+PV > Get-CATemplate -Domain domain.local -Count
+PV > Get-CATemplate -Select 1
+PV > Get-CATemplate -Select cn,name
+PV > Get-CATemplate -Properties cn
+PV > Get-CATemplate -Where 'cn contains CA'
 ```
 
 ### `Get-Domain` @ `Get-NetDomain`
