@@ -88,7 +88,9 @@ PV > Get-DomainComputer -Unconstrained
 -Count         -Domain        -Identity      -NoWrap        -Properties    -ResolveSIDs   -Select        -Where
 
 # Examples
-
+PV > Get-DomainController
+PV > Get-DomainController -Domain domain.local 
+PV > Get-DomainController -ResolveSIDs
 ```
 
 ### `Get-DomainDNSRecord` 
@@ -98,7 +100,10 @@ PV > Get-DomainComputer -Unconstrained
 -Count        -Domain       -Identity     -NoWrap       -Properties   -Select       -Where        -ZoneName
 
 # Examples
-
+PV > Get-DomainDNSRecord 
+PV > Get-DomainDNSRecord -Domain domain.local
+PV > Get-DomainDNSRecord -Identity DC01
+PV > Get-DomainDNSRecord -ZoneName domain.local
 ```
 
 ### `Get-DomainDNSZone` 
@@ -108,7 +113,9 @@ PV > Get-DomainComputer -Unconstrained
 -Count        -Domain       -Identity     -NoWrap       -Properties   -Select       -Where
 
 # Examples
-
+PV > Get-DomainDNSZone
+PV > Get-DomainDNSZone -Domain domain.local
+PV > Get-DomainDNSZone -Identity domain.local
 ```
 
 ### `Get-DomainGPO` @ `Get-NetGPO`
@@ -118,7 +125,9 @@ PV > Get-DomainComputer -Unconstrained
 -Count        -Domain       -Identity     -LDAPFilter   -NoWrap       -Properties   -Select       -Where
 
 # Examples
-
+PV > Get-DomainGPO
+PV > Get-DomainGPO -Domain domain.local
+PV > Get-DomainGPO -Identity "{31B2F340-016D-11D2-945F-00C04FB984F9}"
 ```
 
 ### `Get-DomainGPOLocalGroup` 
@@ -128,7 +137,8 @@ PV > Get-DomainComputer -Unconstrained
 -Count        -Domain       -Identity     -LDAPFilter   -NoWrap       -Select       -Where
 
 # Examples
-
+PV > Get-DomainGPOLocalGroup
+PV > Get-DomainGPOLocalGroup -Domain domain.local
 ```
 
 ### `Get-DomainGroup` @ `Get-NetGroup`
