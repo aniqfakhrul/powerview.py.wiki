@@ -83,246 +83,490 @@ PV > Get-DomainComputer -Unconstrained
 
 ### `Get-DomainController` @ `Get-NetDomainController`
 
-```
+```cs
+# Options
+-Count         -Domain        -Identity      -NoWrap        -Properties    -ResolveSIDs   -Select        -Where
+
+# Examples
 ```
 
 ### `Get-DomainDNSRecord` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-DomainDNSZone` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-DomainGPO` @ `Get-NetGPO`
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-DomainGPOLocalGroup` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-DomainGroup` @ `Get-NetGroup`
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-DomainGroupMember` @ `Get-NetGroupmember`
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-DomainOU` @ `Get-NetOU`
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-DomainObject` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-DomainObjectAcl` @ `Get-ObjectAcl`
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-DomainObjectOwner` @ `Get-ObjectOwner`
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-DomainTrust` @ `Get-NetTrust`
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-DomainUser` @ `Get-NetUser`
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-GPOLocalGroup` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-NamedPipes` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-NamedPipes` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Get-Shares` @ `Get-NetShares`
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Add-ADComputer` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Add-ADUser` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Add-DomainComputer` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Add-DomainDNSRecord` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Add-DomainGroupMember` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Add-DomainObjectAcl` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Add-DomainUser` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Add-GroupMember` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Add-ObjectAcl` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Set-CATemplate` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Set-DomainCATemplate` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Set-DomainComputerPassword` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Set-DomainDNSRecord` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Set-DomainObject` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Set-DomainObjectOwner` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Set-DomainUserPassword` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Set-Object` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Set-ObjectOwner` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Remove-ADComputer` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Remove-ADUser` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Remove-DomainComputer` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Remove-DomainDNSRecord` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Remove-DomainGroupMember` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Remove-DomainObjectAcl` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Remove-DomainUser` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Remove-GroupMember` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Remove-ObjectAcl` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Find-LocalAdminAccess` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `ConvertFrom-SID` 
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `Invoke-Kerberoast`
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `clear`
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
 ### `exit`
 
-```
+```cs
+# Options
+
+
+# Examples
+
 ```
 
