@@ -26,42 +26,59 @@ PV > Get-ADObject -Domain domain.local
 PV > Get-ADObject -Identity user
 ```
 
-### `Get-CA` @ `Get-DomainCA` 
+### `Get-DomainCA` @ `Get-CA` 
 
 ```cs
+# Options
+-Count        -Domain       -NoWrap       -Properties   -Select       -Where
+
+# Examples
 PV > Get-DomainCA
-PV > Get-DomainCA -Domain domain.local -NoWrap
-PV > Get-DomainCA -Domain domain.local -Count
+PV > Get-DomainCA -Domain domain.local 
 ```
 
-### `Get-CATemplate` 
+### `Get-DomainCATemplate` @ `Get-CATemplate` 
 
-```
-PV > Get-CATemplate
-PV > Get-CATemplate -Domain domain.local -NoWrap
-PV > Get-CATemplate -Domain domain.local -Count
-PV > Get-CATemplate -Select 1
-PV > Get-CATemplate -Select cn,name
-PV > Get-CATemplate -Properties cn
-PV > Get-CATemplate -Where 'cn contains CA'
+```cs
+# Options
+-Count         -Enabled       -NoWrap        -ResolveSIDs   -Vulnerable    
+-Domain        -Identity      -Properties    -Select        -Where
+
+# Examples
+PV > Get-DomainCATemplate 
+PV > Get-DomainCATemplate -Domain domain.local 
+PV > Get-DomainCATemplate -Enabled -ResolveSIDs -Vulnerable
 ```
 
 ### `Get-Domain` @ `Get-NetDomain`
 
-```
+```cs
+# Options
+-Count        -Domain       -Identity     -NoWrap       -Properties   -Select       -Where
+
+# Examples
 PV > Get-Domain
 PV > Get-Domain -Domain domain.local
-PV > Get-Domain -Domain domain.local -Count
-PV > Get-Domain -Properties dc,name
-PV > Get-Domain -Select wellKnownObjects
-PV > Get-Domain -Select 1
-PV > Get-Domain -Select dc -Where 'dc contains local'
-PV > Get-Domain -Select dc -Where 'dc not local'
 ```
 
 ### `Get-DomainComputer` @ `Get-NetComputer`
 
-```
+```cs
+# Options
+-Count           -Identity        -NoWrap          -RBCD            -SPN             -Unconstrained   
+-Domain          -LAPS            -Printers        -ResolveIP       -Select          -Where           
+-ExcludeDCs      -LDAPFilter      -Properties      -ResolveSIDs     -TrustedToAuth
+
+# Examples
+PV > Get-DomainComputer
+PV > Get-DomainComputer -Domain domain.local
+PV > Get-DomainComputer -Identity DC01
+PV > Get-DomainComputer -Identity DC01 -ResolveIP
+PV > Get-DomainComputer -RBCD
+PV > Get-DomainComputer -Printers
+PV > Get-DomainComputer -ResolveSIDs
+PV > Get-DomainComputer -ExcludeDCs
+PV > Get-DomainComputer -Unconstrained   
 ```
 
 ### `Get-DomainController` @ `Get-NetDomainController`
