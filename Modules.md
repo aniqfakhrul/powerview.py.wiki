@@ -88,13 +88,14 @@ PV > Get-DomainComputer -Unconstrained
 -Count         -Domain        -Identity      -NoWrap        -Properties    -ResolveSIDs   -Select        -Where
 
 # Examples
+
 ```
 
 ### `Get-DomainDNSRecord` 
 
 ```cs
 # Options
-
+-Count        -Domain       -Identity     -NoWrap       -Properties   -Select       -Where        -ZoneName
 
 # Examples
 
@@ -104,7 +105,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-Count        -Domain       -Identity     -NoWrap       -Properties   -Select       -Where
 
 # Examples
 
@@ -114,7 +115,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-Count        -Domain       -Identity     -LDAPFilter   -NoWrap       -Properties   -Select       -Where
 
 # Examples
 
@@ -124,7 +125,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-Count        -Domain       -Identity     -LDAPFilter   -NoWrap       -Select       -Where
 
 # Examples
 
@@ -134,7 +135,8 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-AdminCount       -Domain           -LDAPFilter       -NoWrap           -Select           
+-Count            -Identity         -MemberIdentity   -Properties       -Where
 
 # Examples
 
@@ -144,7 +146,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-Count        -Domain       -Identity     -LDAPFilter   -NoWrap       -Select       -Where
 
 # Examples
 
@@ -154,7 +156,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-Count        -Domain       -GPLink       -Identity     -LDAPFilter   -NoWrap       -Properties   -Select       -Where
 
 # Examples
 
@@ -164,7 +166,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-Count        -Domain       -Identity     -LDAPFilter   -NoWrap       -Properties   -Select       -Where
 
 # Examples
 
@@ -174,7 +176,8 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-Count                -Identity             -ResolveGUIDs         -Select               
+-Domain               -NoWrap               -SecurityIdentifier   -Where
 
 # Examples
 
@@ -184,7 +187,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-Count        -Domain       -Identity     -NoWrap       -ResolveSID   -Select       -Where
 
 # Examples
 
@@ -194,7 +197,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-Count        -Domain       -Identity     -NoWrap       -Properties   -Select       -Where
 
 # Examples
 
@@ -204,7 +207,9 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-AdminCount           -DisallowDelegation   -LDAPFilter           -PreAuthNotRequired   -SPN                  -Unconstrained 
+-AllowDelegation      -Domain               -NoWrap               -Properties           -Select               -Where 
+-Count                -Identity             -PassNotRequired      -RBCD                 -TrustedToAuth
 
 # Examples
 
@@ -214,17 +219,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
-
-# Examples
-
-```
-
-### `Get-NamedPipes` 
-
-```cs
-# Options
-
+-Count        -Domain       -Identity     -LDAPFilter   -NoWrap       -Select       -Where
 
 # Examples
 
@@ -234,7 +229,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-Computer       -ComputerName   -Count          -Domain         -Name           -NoWrap
 
 # Examples
 
@@ -244,37 +239,27 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
-
-# Examples
-
-```
-
-### `Add-ADComputer` 
-
-```cs
-# Options
-
+-Computer       -ComputerName   -Count          -Domain         -NoWrap
 
 # Examples
 
 ```
 
-### `Add-ADUser` 
+### `Add-DomainComputer` @ `Add-ADComputer` 
 
 ```cs
 # Options
-
+-ComputerName   -ComputerPass   -Domain
 
 # Examples
 
 ```
 
-### `Add-DomainComputer` 
+### `Add-DomainUser` @ `Add-ADUser` 
 
 ```cs
 # Options
-
+-BaseDN     -Domain     -UserName   -UserPass
 
 # Examples
 
@@ -284,77 +269,37 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
-
-# Examples
-
-```
-
-### `Add-DomainGroupMember` 
-
-```cs
-# Options
-
+-Domain          -RecordAddress   -RecordName      -ZoneName
 
 # Examples
 
 ```
 
-### `Add-DomainObjectAcl` 
+### `Add-DomainGroupMember` @ `Add-GroupMember`
 
 ```cs
 # Options
-
+-Domain     -Identity   -Members
 
 # Examples
 
 ```
 
-### `Add-DomainUser` 
+### `Add-DomainObjectAcl` @ `Add-ObjectAcl`
 
 ```cs
 # Options
-
+-Domain              -PrincipalIdentity   -Rights              -TargetIdentity
 
 # Examples
 
 ```
 
-### `Add-GroupMember` 
+### `Set-DomainCATemplate` @ `Set-CATemplate` 
 
 ```cs
 # Options
-
-
-# Examples
-
-```
-
-### `Add-ObjectAcl` 
-
-```cs
-# Options
-
-
-# Examples
-
-```
-
-### `Set-CATemplate` 
-
-```cs
-# Options
-
-
-# Examples
-
-```
-
-### `Set-DomainCATemplate` 
-
-```cs
-# Options
-
+-Append     -Clear      -Domain     -Identity   -Set
 
 # Examples
 
@@ -364,7 +309,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-AccountPassword   -Domain            -Identity          -OldPassword
 
 # Examples
 
@@ -374,27 +319,27 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
-
-# Examples
-
-```
-
-### `Set-DomainObject` 
-
-```cs
-# Options
-
+-Domain          -RecordAddress   -RecordName      -ZoneName
 
 # Examples
 
 ```
 
-### `Set-DomainObjectOwner` 
+### `Set-DomainObject` @ `Set-Object`
 
 ```cs
 # Options
+-Append     -Clear      -Domain     -Identity   -Set
 
+# Examples
+
+```
+
+### `Set-DomainObjectOwner` @ `Set-ObjectOwner`
+
+```cs
+# Options
+-Domain              -PrincipalIdentity   -TargetIdentity
 
 # Examples
 
@@ -404,57 +349,27 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
-
-# Examples
-
-```
-
-### `Set-Object` 
-
-```cs
-# Options
-
+-AccountPassword   -Domain            -Identity          -OldPassword
 
 # Examples
 
 ```
 
-### `Set-ObjectOwner` 
+### `Remove-DomainComputer` @ `Remove-ADComputer` 
 
 ```cs
 # Options
-
+-ComputerName   -Domain
 
 # Examples
 
 ```
 
-### `Remove-ADComputer` 
+### `Remove-DomainUser` @ `Remove-ADUser` 
 
 ```cs
 # Options
-
-
-# Examples
-
-```
-
-### `Remove-ADUser` 
-
-```cs
-# Options
-
-
-# Examples
-
-```
-
-### `Remove-DomainComputer` 
-
-```cs
-# Options
-
+-Domain     -Identity
 
 # Examples
 
@@ -464,7 +379,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-Domain     -Identity   -ZoneName
 
 # Examples
 
@@ -474,27 +389,17 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
-
-# Examples
-
-```
-
-### `Remove-DomainObjectAcl` 
-
-```cs
-# Options
-
+-Domain     -Identity   -Members
 
 # Examples
 
 ```
 
-### `Remove-DomainUser` 
+### `Remove-DomainObjectAcl` @ `Remove-ObjectAcl`
 
 ```cs
 # Options
-
+-Domain              -PrincipalIdentity   -Rights              -TargetIdentity
 
 # Examples
 
@@ -504,17 +409,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
-
-# Examples
-
-```
-
-### `Remove-ObjectAcl` 
-
-```cs
-# Options
-
+-Domain     -Identity   -Members
 
 # Examples
 
@@ -524,7 +419,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-Computer       -ComputerName   -Count          -Domain
 
 # Examples
 
@@ -534,7 +429,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-Domain      -ObjectSID
 
 # Examples
 
@@ -544,7 +439,7 @@ PV > Get-DomainComputer -Unconstrained
 
 ```cs
 # Options
-
+-Domain       -Identity     -LDAPFilter   -NoWrap       -Opsec        -Properties
 
 # Examples
 
@@ -553,20 +448,12 @@ PV > Get-DomainComputer -Unconstrained
 ### `clear`
 
 ```cs
-# Options
-
-
-# Examples
-
+-> 
 ```
 
 ### `exit`
 
 ```cs
-# Options
-
-
-# Examples
-
+-> 
 ```
 
