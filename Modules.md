@@ -2,16 +2,20 @@
 
 ```cs
 PV > 
-Add-ADComputer               Find-LocalAdminAccess        Get-DomainDNSZone            Get-DomainUser               Get-NetShares                Remove-DomainDNSRecord       Set-DomainObject 
-Add-ADUser                   Get-ADObject                 Get-DomainGPO                Get-GPOLocalGroup            Get-NetTrust                 Remove-DomainGroupMember     Set-DomainObjectOwner 
-Add-DomainComputer           Get-CA                       Get-DomainGPOLocalGroup      Get-NamedPipes               Get-NetUser                  Remove-DomainObjectAcl       Set-DomainUserPassword 
-Add-DomainDNSRecord          Get-CATemplate               Get-DomainGroup              Get-NetComputer              Get-ObjectAcl                Remove-DomainUser            Set-Object 
-Add-DomainGroupMember        Get-Domain                   Get-DomainGroupMember        Get-NetDomain                Get-ObjectOwner              Remove-GroupMember           Set-ObjectOwner 
-Add-DomainObjectAcl          Get-DomainCA                 Get-DomainOU                 Get-NetDomainController      Get-Shares                   Remove-ObjectAcl             clear 
-Add-DomainUser               Get-DomainCATemplate         Get-DomainObject             Get-NetGPO                   Invoke-Kerberoast            Set-CATemplate               exit 
-Add-GroupMember              Get-DomainComputer           Get-DomainObjectAcl          Get-NetGroup                 Remove-ADComputer            Set-DomainCATemplate         
-Add-ObjectAcl                Get-DomainController         Get-DomainObjectOwner        Get-NetGroupmember           Remove-ADUser                Set-DomainComputerPassword   
-ConvertFrom-SID              Get-DomainDNSRecord          Get-DomainTrust              Get-NetOU                    Remove-DomainComputer        Set-DomainDNSRecord 
+Add-ADComputer               Get-Domain                   Get-DomainObjectOwner        Get-NetTrust                 Remove-ObjectAcl 
+Add-ADUser                   Get-DomainCA                 Get-DomainTrust              Get-NetUser                  Set-CATemplate 
+Add-DomainComputer           Get-DomainCATemplate         Get-DomainUser               Get-ObjectAcl                Set-DomainCATemplate 
+Add-DomainDNSRecord          Get-DomainComputer           Get-GPOLocalGroup            Get-ObjectOwner              Set-DomainComputerPassword 
+Add-DomainGroupMember        Get-DomainController         Get-NamedPipes               Get-Shares                   Set-DomainDNSRecord 
+Add-DomainObjectAcl          Get-DomainDNSRecord          Get-NetComputer              Invoke-Kerberoast            Set-DomainObject 
+Add-DomainUser               Get-DomainDNSZone            Get-NetDomain                Remove-ADComputer            Set-DomainObjectOwner 
+Add-GroupMember              Get-DomainGPO                Get-NetDomainController      Remove-ADUser                Set-DomainUserPassword 
+Add-ObjectAcl                Get-DomainGPOLocalGroup      Get-NetGPO                   Remove-DomainComputer        Set-Object 
+ConvertFrom-SID              Get-DomainGroup              Get-NetGroup                 Remove-DomainDNSRecord       Set-ObjectOwner 
+Find-LocalAdminAccess        Get-DomainGroupMember        Get-NetGroupmember           Remove-DomainGroupMember     clear 
+Get-ADObject                 Get-DomainOU                 Get-NetOU                    Remove-DomainObjectAcl       exit 
+Get-CA                       Get-DomainObject             Get-NetSession               Remove-DomainUser            
+Get-CATemplate               Get-DomainObjectAcl          Get-NetShares                Remove-GroupMember
 ```
 
 ### `Get-DomainObject` @ `Get-ADObject` 
@@ -149,7 +153,11 @@ PV > Get-DomainGPOLocalGroup -Domain domain.local
 -Count            -Identity         -MemberIdentity   -Properties       -Where
 
 # Examples
-
+PV > Get-DomainGroup
+PV > Get-DomainGroup -Identity "Domain Admins"
+PV > Get-DomainGroup -MemberIdentity "user"
+PV > Get-DomainGroup -Domain domain.local
+PV > Get-DomainGroup -AdminCount
 ```
 
 ### `Get-DomainGroupMember` @ `Get-NetGroupmember`
@@ -159,7 +167,8 @@ PV > Get-DomainGPOLocalGroup -Domain domain.local
 -Count        -Domain       -Identity     -LDAPFilter   -NoWrap       -Select       -Where
 
 # Examples
-
+PV > Get-DomainGroupMember -Identity "Domain Admins"
+PV > Get-DomainGroupMember -Identity "Domain Admins" -Domain domain.local
 ```
 
 ### `Get-DomainOU` @ `Get-NetOU`
@@ -242,7 +251,10 @@ PV > Get-DomainUser -AllowDelegation
 -Computer       -ComputerName   -Count          -Domain         -Name           -NoWrap
 
 # Examples
-
+PV > Get-NamedPipes -ComputerName DC01
+PV > Get-NamedPipes -Computer DC01
+PV > Get-NamedPipes -Domain domain.local -Computer DC01
+PV > Get-NamedPipes -Computer DC01 -Name lsarpc
 ```
 
 ### `Get-Shares` @ `Get-NetShares`
@@ -252,7 +264,21 @@ PV > Get-DomainUser -AllowDelegation
 -Computer       -ComputerName   -Count          -Domain         -NoWrap
 
 # Examples
+PV > Get-Shares -Computer DC01
+PV > Get-Shares -ComputerName DC01
+PV > Get-Shares -ComputerName DC01 -Domain domain.local
+```
 
+### `Get-NetSession` 
+
+```cs
+# Options
+-Computer       -ComputerName   -Count          -Domain 
+
+# Examples
+PV > Get-NetSession -Computer DC01
+PV > Get-NetSession -ComputerName DC01
+PV > Get-NetSession -ComputerName DC01 -Domain domain.local
 ```
 
 ### `Add-DomainComputer` @ `Add-ADComputer` 
