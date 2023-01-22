@@ -288,7 +288,7 @@ PV > Get-NetSession -ComputerName DC01 -Domain domain.local
 -ComputerName   -ComputerPass   -Domain
 
 # Examples
-
+PV > Add-DomainComputer -ComputerName NewComputer -ComputerPass Password123! -Domain domain.local
 ```
 
 ### `Add-DomainUser` @ `Add-ADUser` 
@@ -298,7 +298,8 @@ PV > Get-NetSession -ComputerName DC01 -Domain domain.local
 -BaseDN     -Domain     -UserName   -UserPass
 
 # Examples
-
+PV > Add-DomainUser -UserName NewUser -UserPass Password123! -Domain domain.local
+PV > Add-DomainUser -UserName NewUser2 -UserPass Password123! -BaseDN 'CN=Computers,DC=DOMAIN,DC=local'
 ```
 
 ### `Add-DomainDNSRecord` 
@@ -318,7 +319,7 @@ PV > Get-NetSession -ComputerName DC01 -Domain domain.local
 -Domain     -Identity   -Members
 
 # Examples
-
+PV > Add-DomainGroupMember -Identity "Domain Admins" -Members NewUser -Domain domain.local
 ```
 
 ### `Add-DomainObjectAcl` @ `Add-ObjectAcl`
@@ -328,7 +329,10 @@ PV > Get-NetSession -ComputerName DC01 -Domain domain.local
 -Domain              -PrincipalIdentity   -Rights              -TargetIdentity
 
 # Examples
-
+PV > Add-DomainObjectAcl -TargetIdentity "DC=RANGE,DC=local" -PrincipalIdentity NewUser -Rights DCSync
+PV > Add-DomainObjectAcl -TargetIdentity "DC=RANGE,DC=local" -PrincipalIdentity NewUser -Rights All
+PV > Add-DomainObjectAcl -TargetIdentity "DC=RANGE,DC=local" -PrincipalIdentity NewUser -Rights ResetPassword
+PV > Add-DomainObjectAcl -TargetIdentity "DC=RANGE,DC=local" -PrincipalIdentity NewUser -Rights WriteMembers
 ```
 
 ### `Set-DomainCATemplate` @ `Set-CATemplate` 
@@ -348,7 +352,7 @@ PV > Get-NetSession -ComputerName DC01 -Domain domain.local
 -AccountPassword   -Domain            -Identity          -OldPassword
 
 # Examples
-
+PV > Set-DomainComputerPassword -Identity NewComputer -OldPassword Password123! -AccountPassword Password1234! -Domain range.local
 ```
 
 ### `Set-DomainDNSRecord` 
