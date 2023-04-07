@@ -2,20 +2,19 @@
 
 ```cs
 PV > 
-Add-ADComputer               Get-Domain                   Get-DomainObjectOwner        Get-NetTrust                 Remove-ObjectAcl 
-Add-ADUser                   Get-DomainCA                 Get-DomainTrust              Get-NetUser                  Set-CATemplate 
-Add-DomainComputer           Get-DomainCATemplate         Get-DomainUser               Get-ObjectAcl                Set-DomainCATemplate 
-Add-DomainDNSRecord          Get-DomainComputer           Get-GPOLocalGroup            Get-ObjectOwner              Set-DomainComputerPassword 
-Add-DomainGroupMember        Get-DomainController         Get-NamedPipes               Get-Shares                   Set-DomainDNSRecord 
-Add-DomainObjectAcl          Get-DomainDNSRecord          Get-NetComputer              Invoke-Kerberoast            Set-DomainObject 
-Add-DomainUser               Get-DomainDNSZone            Get-NetDomain                Remove-ADComputer            Set-DomainObjectOwner 
-Add-GroupMember              Get-DomainGPO                Get-NetDomainController      Remove-ADUser                Set-DomainUserPassword 
-Add-ObjectAcl                Get-DomainGPOLocalGroup      Get-NetGPO                   Remove-DomainComputer        Set-Object 
-ConvertFrom-SID              Get-DomainGroup              Get-NetGroup                 Remove-DomainDNSRecord       Set-ObjectOwner 
-Find-LocalAdminAccess        Get-DomainGroupMember        Get-NetGroupmember           Remove-DomainGroupMember     clear 
-Get-ADObject                 Get-DomainOU                 Get-NetOU                    Remove-DomainObjectAcl       exit 
-Get-CA                       Get-DomainObject             Get-NetSession               Remove-DomainUser            
-Get-CATemplate               Get-DomainObjectAcl          Get-NetShares                Remove-GroupMember
+Add-ADComputer                 ConvertFrom-SID                Get-DomainDNSZone              Get-GPOLocalGroup              Get-ObjectAcl                  Set-DomainCATemplate 
+Add-ADUser                     Find-ForeignGroup              Get-DomainForeignGroupMember   Get-NamedPipes                 Get-ObjectOwner                Set-DomainComputerPassword 
+Add-CATemplate                 Find-ForeignUser               Get-DomainForeignUser          Get-NetComputer                Invoke-Kerberoast              Set-DomainDNSRecord 
+Add-CATemplateAcl              Find-LocalAdminAccess          Get-DomainGPO                  Get-NetDomain                  Remove-ADComputer              Set-DomainObject 
+Add-DomainCATemplate           Get-ADObject                   Get-DomainGPOLocalGroup        Get-NetDomainController        Remove-ADUser                  Set-DomainObjectOwner 
+Add-DomainCATemplateAcl        Get-CA                         Get-DomainGroup                Get-NetGPO                     Remove-DomainComputer          Set-DomainUserPassword 
+Add-DomainComputer             Get-CATemplate                 Get-DomainGroupMember          Get-NetGroup                   Remove-DomainDNSRecord         Set-Object 
+Add-DomainDNSRecord            Get-Domain                     Get-DomainOU                   Get-NetGroupmember             Remove-DomainGroupMember       Set-ObjectOwner 
+Add-DomainGroupMember          Get-DomainCA                   Get-DomainObject               Get-NetOU                      Remove-DomainObjectAcl         clear 
+Add-DomainObjectAcl            Get-DomainCATemplate           Get-DomainObjectAcl            Get-NetSession                 Remove-DomainUser              exit 
+Add-DomainUser                 Get-DomainComputer             Get-DomainObjectOwner          Get-NetShare                   Remove-GroupMember             
+Add-GroupMember                Get-DomainController           Get-DomainTrust                Get-NetTrust                   Remove-ObjectAcl               
+Add-ObjectAcl                  Get-DomainDNSRecord            Get-DomainUser                 Get-NetUser                    Set-CATemplate                 
 ```
 
 ### `Get-DomainObject` @ `Get-ADObject` 
