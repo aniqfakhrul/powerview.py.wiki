@@ -1,8 +1,14 @@
-### Get-DomainCATemplate
+### `Get-DomainCATemplate` 
 
 **Description**
 
 Query for available CA templates. Supports filtering for vulnerable template.
+
+**Alias**
+
+```bash
+PV > Get-CATemplate
+```
 
 **Syntax**
 
@@ -41,11 +47,17 @@ PV > Get-DomainCATemplate -Vulnerable -ResolveSIDs -OutFile vulnerable-CA.txt
 -ResolveSIDs =   
 ```
 
-### Get-DomainCA
+### `Get-DomainCA`
 
 **Description**
 
 Query for Certificate Authority(CA)
+
+**Alias**
+
+```bash
+PV > Get-CA
+```
 
 **Syntax**
 
@@ -78,11 +90,17 @@ PV > Get-DomainCA -CheckWebEnrollment
 -TableView =
 ```
 
-### Remove-DomainCATemplate
+### `Remove-DomainCATemplate`
 
 **Description**
 
 Remove specified Domain CA Template
+
+**Alias**
+
+```bash
+PV > Remove-CATemplate
+```
 
 **Syntax**
 
@@ -114,11 +132,17 @@ PV > Remove-DomainCATemplate -Identity Temp-CATemplate
 -NoWrap =                
 ```
 
-### Set-DomainCATemplate
+### `Set-DomainCATemplate`
 
 **Description**
 
 Modify domain object's attributes of a CA Template
+
+**Alias**
+
+```bash
+PV > Set-CATemplate
+```
 
 **Syntax**
 
@@ -150,11 +174,17 @@ PV > Set-DomainCATemplate -Identity Temp-CATemplate -Append 'pKIExtendedKeyUsage
 # No Argument
 ```
 
-### Add-DomainCATemplate
+### `Add-DomainCATemplate`
 
 **Description**
 
 Add new Domain CA Template
+
+**Alias**
+
+```bash
+PV > Add-CATemplate
+```
 
 **Syntax**
 
@@ -182,10 +212,16 @@ PV > Add-DomainCATemplate
 -NoWrap
 ```
 
-### Add-DomainCATemplateAcl
+### `Add-DomainCATemplateAcl`
 
 **Description**
 Add ACL to a certificate template. Supported rights so far are All, Enroll, Write
+
+**Alias**
+
+```bash
+PV > Add-CATemplateAcl
+```
 
 **Syntax**
 
