@@ -16,24 +16,29 @@ PV > Get-DomainCATemplate
 
 ```cs
 PV > Get-DomainCATemplate -Vulnerable -ResolveSIDs
+PV > Get-DomainCATemplate -Vulnerable -ResolveSIDs -Properties cn,Vulnerable
 PV > Get-DomainCATemplate -Vulnerable -ResolveSIDs -OutFile vulnerable-CA.txt
+
 ```
 
 **Parameters**
 
 ```cs
+# With Argument
+-Select =
+-Where =
+-OutFile =
+-Identity = 
+-Domain = 
+-SearchBase = 
+-Properties = 
+
+# No Argument
 -Count = 
 -Enabled =
 -NoWrap =
--Properties = 
--SearchBase = 
 -Vulnerable = 
--Domain = 
--Identity = 
--OutFile =
 -ResolveSIDs =   
--Select =
--Where =
 ```
 
 ### Get-DomainCA
