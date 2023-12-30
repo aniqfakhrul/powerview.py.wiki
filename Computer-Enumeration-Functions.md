@@ -21,13 +21,13 @@ PV > Get-NetSession
 
 ```bash
 # With Argument
--Computer       
--ComputerName             
--Domain         
--OutFile
+-Computer =       
+-ComputerName =             
+-Domain =         
+-OutFile =
 
 # No Argument
--Count
+-Count = 
 ```
 
 ## `Get-NetShare`
@@ -53,12 +53,12 @@ PV > Get-NetShare
 
 ```bash
 # With Argument
--Computer                          
--ComputerName   
--Domain         
--OutFile
+-Computer =                        
+-ComputerName =   
+-Domain =         
+-OutFile =
 
 # No Argument
--Count
--NoWrap
+-Count =
+-NoWrap =
 ```
