@@ -1,11 +1,11 @@
-## Get-DomainCATemplate
+### Get-DomainCATemplate
 
-## Get-DomainCA
+### Get-DomainCA
 
-## Remove-DomainCATemplate
+### Remove-DomainCATemplate
 
-## Set-DomainCATemplate
+### Set-DomainCATemplate
 
-## Add-DomainCATemplate
+### Add-DomainCATemplate
 
-## Add-DomainCATemplateAcl
+### Add-DomainCATemplateAcl
