@@ -6,7 +6,7 @@ Query for available CA templates. Supports filtering for vulnerable template.
 
 **Syntax**
 
-```cs
+```bash
 PV > Get-DomainCATemplate
 -Count         -Enabled       -NoWrap        -Properties    -SearchBase    -Vulnerable    
 -Domain        -Identity      -OutFile       -ResolveSIDs   -Select        -Where
@@ -14,7 +14,7 @@ PV > Get-DomainCATemplate
 
 **Examples**
 
-```cs
+```bash
 PV > Get-DomainCATemplate -Vulnerable -ResolveSIDs
 PV > Get-DomainCATemplate -Vulnerable -ResolveSIDs -Properties cn,Vulnerable
 PV > Get-DomainCATemplate -Vulnerable -ResolveSIDs -OutFile vulnerable-CA.txt
@@ -23,7 +23,7 @@ PV > Get-DomainCATemplate -Vulnerable -ResolveSIDs -OutFile vulnerable-CA.txt
 
 **Parameters**
 
-```cs
+```bash
 # With Argument
 -Select =
 -Where =
