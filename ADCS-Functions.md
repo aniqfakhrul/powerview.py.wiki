@@ -43,10 +43,172 @@ PV > Get-DomainCATemplate -Vulnerable -ResolveSIDs -OutFile vulnerable-CA.txt
 
 ### Get-DomainCA
 
+**Description**
+
+Query for Certificate Authority(CA)
+
+**Syntax**
+
+```bash
+PV > Get-DomainCA 
+-CheckWebEnrollment   -Domain               -OutFile              -Select               -Where                
+-Count                -NoWrap               -Properties           -TableView
+```
+
+**Examples**
+
+```bash
+PV > Get-DomainCA -CheckWebEnrollment
+```
+
+**Parameters**
+
+```bash
+# With Argument
+-Domain =
+-OutFile =
+-Select =
+-Where =
+-Properties =
+
+# No Argument
+-CheckWebEnrollment =
+-NoWrap =                                   
+-Count =                                       
+-TableView =
+```
+
 ### Remove-DomainCATemplate
+
+**Description**
+
+Remove specified Domain CA Template
+
+**Syntax**
+
+```bash
+PV > Remove-DomainCATemplate
+-Count        -Domain       -Identity     -NoWrap       -OutFile      -Properties   -SearchBase   -Select       -Where
+```
+
+**Examples**
+
+```bash
+PV > Remove-DomainCATemplate -Identity Temp-CATemplate
+```
+
+**Parameters**
+
+```bash
+# With Argument
+-Domain =
+-Identity =
+-OutFile =
+-Properties =
+-SearchBase =
+-Select =  
+-Where =
+
+# No Argument
+-Count =                    
+-NoWrap =                
+```
 
 ### Set-DomainCATemplate
 
+**Description**
+
+Modify domain object's attributes of a CA Template
+
+**Syntax**
+
+```bash
+PV > Set-DomainCATemplate 
+-Append     -Clear      -Domain     -Identity   -OutFile    -Set
+```
+
+**Examples**
+
+```bash
+PV > Set-DomainCATemplate -Identity Temp-CATemplate -Clear pKIExtendedKeyUsage
+PV > Set-DomainCATemplate -Identity Temp-CATemplate -Set 'pKIExtendedKeyUsage=Client Authentication'
+PV > Set-DomainCATemplate -Identity Temp-CATemplate -Set 'pKIExtendedKeyUsage=Client Authentication,Server Authentication'
+PV > Set-DomainCATemplate -Identity Temp-CATemplate -Append 'pKIExtendedKeyUsage=Server Authentication'
+```
+
+**Parameters**
+
+```bash
+# With Argument
+-Append
+-Clear
+-Domain     
+-Identity   
+-OutFile    
+-Set
+
+# No Argument
+```
+
 ### Add-DomainCATemplate
 
+**Description**
+
+Add new Domain CA Template
+
+**Syntax**
+
+```bash
+-DisplayName   -Domain        -Duplicate     -Name          -NoWrap
+```
+
+**Examples**
+
+```bash
+PV > Add-DomainCATemplate 
+-DisplayName   -Domain        -Duplicate     -Name          -NoWrap
+```
+
+**Parameters**
+
+```bash
+# With Argument
+-DisplayName
+-Domain        
+-Duplicate     
+-Name
+
+# No Argument      
+-NoWrap
+```
+
 ### Add-DomainCATemplateAcl
+
+**Description**
+Add ACL to a certificate template. Supported rights so far are All, Enroll, Write
+
+**Syntax**
+
+```bash
+PV > Add-DomainCATemplateAcl 
+-Domain              -OutFile             -PrincipalIdentity   -Rights              -Template
+```
+
+**Examples**
+
+```bash
+
+```
+
+**Parameters**
+
+```bash
+# With Argument
+-Domain              
+-OutFile             
+-PrincipalIdentity   
+-Rights              
+-Template
+
+# No Argument
+```
