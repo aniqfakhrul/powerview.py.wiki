@@ -21,6 +21,7 @@ PV > Get-DomainCATemplate
 **Examples**
 
 ```bash
+PV > Get-DomainCATemplate -Domain domain.local 
 PV > Get-DomainCATemplate -Vulnerable -ResolveSIDs
 PV > Get-DomainCATemplate -Vulnerable -ResolveSIDs -Properties cn,Vulnerable
 PV > Get-DomainCATemplate -Vulnerable -ResolveSIDs -OutFile vulnerable-CA.txt
@@ -70,6 +71,7 @@ PV > Get-DomainCA
 **Examples**
 
 ```bash
+PV > Get-DomainCA -Domain domain.local 
 PV > Get-DomainCA -CheckWebEnrollment
 ```
 
