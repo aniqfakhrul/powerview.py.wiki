@@ -4,7 +4,7 @@
 
 Query for available CA templates. Supports filtering for vulnerable template.
 
-**Alias**
+**Aliases**
 
 ```bash
 PV > Get-CATemplate
@@ -53,7 +53,7 @@ PV > Get-DomainCATemplate -Vulnerable -ResolveSIDs -OutFile vulnerable-CA.txt
 
 Query for Certificate Authority(CA)
 
-**Alias**
+**Aliases**
 
 ```bash
 PV > Get-CA
@@ -96,7 +96,7 @@ PV > Get-DomainCA -CheckWebEnrollment
 
 Remove specified Domain CA Template
 
-**Alias**
+**Aliases**
 
 ```bash
 PV > Remove-CATemplate
@@ -138,7 +138,7 @@ PV > Remove-DomainCATemplate -Identity Temp-CATemplate
 
 Modify domain object's attributes of a CA Template
 
-**Alias**
+**Aliases**
 
 ```bash
 PV > Set-CATemplate
@@ -180,7 +180,7 @@ PV > Set-DomainCATemplate -Identity Temp-CATemplate -Append 'pKIExtendedKeyUsage
 
 Add new Domain CA Template
 
-**Alias**
+**Aliases**
 
 ```bash
 PV > Add-CATemplate
@@ -217,7 +217,7 @@ PV > Add-DomainCATemplate
 **Description**
 Add ACL to a certificate template. Supported rights so far are All, Enroll, Write
 
-**Alias**
+**Aliases**
 
 ```bash
 PV > Add-CATemplateAcl
