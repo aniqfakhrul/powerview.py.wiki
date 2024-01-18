@@ -4,7 +4,7 @@
 
 ### Resource-based constrained (RBCD)
 
-**Scenario:** You found SQL injection in a web application and get access as user with `SeImpersonate`. Using RBCD attacks, we can LPE to be an Administrator.
+**Scenario:** You found SQL injection in a web application and compromised user with `SeImpersonatePrivilege`. Using RBCD attacks, we can **LPE** to be an Administrator.
 
 Use PowerView.py to check for `MachineAccountQuota`, create a computer account and set the object ACL for targeted account with RBCD rights.
 
