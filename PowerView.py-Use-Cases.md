@@ -90,6 +90,8 @@ nt authority\system
 * Assumed you have other tunnels to forward connections (e.g SOCKS,SSF,Neo-reGeorg,...)
 * Target computer must be domain-joined
 
+**Step by step**
+
 - Run powerview in the attacker machine with defined the `--relay`, `--relay-host` and `--relay-port`.
 
 ```cs
