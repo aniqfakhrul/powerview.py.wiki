@@ -1,6 +1,6 @@
 - **Getting Started**
 
-  - [Introduction](getting-started/nteract-guide.md)
+  - [Introduction](https://github.com/aniqfakhrul/powerview.py/wiki)
   - [Installation Guide](https://github.com/aniqfakhrul/powerview.py/wiki/Installation-Guide)
 
 - **User Guides**
