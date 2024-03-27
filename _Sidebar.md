@@ -1,7 +1,7 @@
 - **Getting Started**
 
   - [Introduction](getting-started/nteract-guide.md)
-  - [Installation Guide](https://play.nteract.io)
+  - [Installation Guide](https://github.com/aniqfakhrul/powerview.py/wiki/Installation-Guide)
 
 - **User Guides**
 
