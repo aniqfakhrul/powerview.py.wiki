@@ -1,31 +1,48 @@
 ## What is Powerview.py?
 
-PowerView.py is a Python implementation of the awesome [PowerView.ps1](https://github.com/PowerShellMafia/PowerSploit/blob/master/Recon/PowerView.ps1) script, which is a tool used for performing network reconnaissance and enumeration in a Windows domain.
+PowerView.py is a Python implementation of the awesome [PowerView.ps1](https://github.com/PowerShellMafia/PowerSploit/blob/master/Recon/PowerView.ps1) script. Most of the modules used in PowerView are available here ( some of the flags are changed ). Main goal is to achieve interactive session without having to repeatedly authenticate to ldap.
 
 ## Interesting features
 
-- Embeded user session
-- Mini PowerView.py console to make you feel like home when using PowerView in Powershell
-- Auto-completer, so no more memorizing commands
-- Cross-Domain interactions (might or might not work) 
-- Maybe more?
+* Embeded user session
+* Binding with multiple protocols (ldap, ldaps, gc, gc-ssl), trial and error approach. SSL connection is prioritized.
+* Mini Powerview.py console to make you feel like home when using PowerView.ps1
+* Auto-completer, so no more remembering commands
+* Cross-Domain interactions (might or might not work)
+* Check if current user has Domain Admin or adminCount attribute set to 1
+* Table format feature mirroring the output style of PowerShell's `Format-Table`.
+* Unlock locked ad accounts
+* _Maybe more?_
 
 ## Why not stick with the .ps1 script?
 
-One key difference between PowerView.py and PowerView.ps1 is that PowerView.py does not rely on the Windows PowerShell interface, which is often heavily monitored by security tools. Instead, PowerView.py uses native Python libraries to perform its tasks, which makes it less likely to be detected by security tools that are looking for PowerShell-based activity.
+1. Detections
 
-Another advantage of using PowerView.py is that it allows users to perform their tasks in a more stealthy manner. Since PowerView.py does not rely on the PowerShell interface, it can be run in a way that is less likely to be noticed by security tools or other users on the network. This makes it a useful tool for conducting network reconnaissance and enumeration without drawing unwanted attention.
+As most of yall know, _PowerView.ps1_ is highly likely to get detected by Defender or AV vendors once downloaded onto the PC. An offensive tool to get detected by AV is a red flag during engagement. Maybe some of you thinking, why not just bypass AMSI and import the script undetected? Well, some of the big companies normally have EDR installed on most endpoints and EDRs are normally hook amsi patching and also most likely would get detected during AMSI patching. So, PowerView.py FTW!
 
-Overall, PowerView.py is a valuable tool for performing network reconnaissance and enumeration in a Windows domain, and it offers several advantages over PowerView.ps1, including a lower likelihood of detection by security tools and a more stealthy execution.
+2. Proxy with ease
+
+Running LDAP query tools through proxies (i.e. SOCKS) is quite overwhelming since it requires a lot of stuffs needed to be installed (i.e. Proxyfier). I dont think windows can support proxychains just yet (at least not on top of my head). Since powerview.py is just a python tool, wrapping it with proxychains is definitely possible. Used it most of the time and it worked like a charm!
 
 ### Installation
 
-To install Powerview.py, you can follow the steps outline below. First, use `git clone` command to to clone Powerview.py repository from Github. Then, navigate to the directory using `cd`. Finally use `python3` to install.
+Since powerview.py now supports Channel Binding, [gssapi](https://github.com/sigmaris/python-gssapi) is part of the dependencies which requires `libkrb5-dev` apt package.
+
+**[EASY] Run install.sh**
 
 ```c
-git clone https://github.com/aniqfakhrul/powerview.py.git
+curl -L poweview.sh | sh
+```
+
+_or_
+
+**Manual (pip3)**
+
+```c
+git clone https://github.com/aniqfakhrul/powerview.py
 cd powerview.py
-python3 setup.py install
+sudo apt install libkrb5-dev
+sudo pip3 install .
 ```
 
 ### Authenticate
@@ -83,6 +100,8 @@ powerview domain.local/user@10.10.10.10 -k --no-pass
 # Commands (Without .ccache)
 powerview domain.local/user:'Password123!'@10.10.10.10 -k
 ```
+
+- `--pfx` 
 
 ### Others
 
