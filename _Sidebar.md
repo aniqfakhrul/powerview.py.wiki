@@ -15,7 +15,7 @@
 <details>
   <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions">Domain LDAP</a></summary>
 
-<a href="https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions">Domain LDAP</a>
+<p><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions">Get-dasdasd</a></p>
 
 </details>
 
