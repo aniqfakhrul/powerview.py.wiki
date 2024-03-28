@@ -1,9 +1,16 @@
 ### Supported Authentication
 
 |       Authentication        |        Flags          |         Port         |         Supported         |
-| :-------------------------: | :---------------------: | :-----------------------: | :-----------------------: |
-| `LDAP`                      |              `--use-ldap`         |                 `389`       |                 ✔️       |
-| `LDAPS`                      |              `--use-ldaps`         |                 `636`       |                 ✔️       |
+| :-------------------------: | :---------------------: | :----------------: | :-----------------------: |
+| `LDAP`                      |    `--use-ldap`         |        `389`       |           ✔️              |
+| `LDAP`                      |    `--use-ldaps`         |        `636`       |           ✔️              |
+| `LDAP GC`                      |    `--use-gc`         |        `3268`       |           ✔️              |
+| `LDAPS GC`                      |    `--use-gc-ldaps`         |        `3269`       |           ✔️              |
+| `Pass The Hash`                      |    `-H`         |        `XXXX`       |           ✔️              |
+| `AES`                      |    `--aes-key`         |        `XXXX`       |           ✔️              |
+| `Kerberos`                      |    `--kerberos`, `-k`         |        `XXXX`       |           ✔️              |
+| `PFX`                      |    `--pfx`         |        `XXXX`       |           ✔️              |
+| `XXXX`                      |    `XXXX`         |        `XXXX`       |           ❌          |
 
 ### Examples
 
