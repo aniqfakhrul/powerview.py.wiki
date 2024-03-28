@@ -36,10 +36,19 @@
 <li><a href="">Remove-DomainOU</a></li>
 <li><a href="">Remove-DomainObjectAcl</a></li>
 <li><a href="">Remove-DomainObject</a></li>
-<li><a href=""></a></li>
-<li><a href=""></a></li>
-<li><a href=""></a></li>
-<li><a href=""></a></li>
+<li><a href="">Remove-DomainUser</a></li>
+<li><a href="">Set-DomainDNSRecord</a></li>
+<li><a href="">Set-DomainUserPassword</a></li>
+<li><a href="">Set-DomainComputerPassword</a></li>
+<li><a href="">Set-DomainObject</a></li>
+<li><a href="">Set-DomainObjectDN</a></li>
+<li><a href="">Set-DomainObjectOwner</a></li>
+<li><a href="">Add-DomainDNSRecord</a></li>
+<li><a href="">Add-DomainUser</a></li>
+<li><a href="">Add-DomainComputer</a></li>
+<li><a href="">Add-DomainGroupMember</a></li>
+<li><a href="">Add-DomainOU</a></li>
+<li><a href="">Add-DomainObjectAcl</a></li>
 </ul>  
 
 </details>
