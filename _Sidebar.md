@@ -16,14 +16,34 @@
   <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions">Domain LDAP</a></summary>
 
 <ul>
-  <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions">Domain LDAP</a></li>
-  <li>Tea</li>
-  <li>Milk</li>
+<li><a href="">Get-DomainUser</a></li>
+<li><a href="">Get-DomainComputer</a></li>
+<li><a href="">Get-DomainGroup</a></li>
+<li><a href="">Get-DomainGroupMember</a></li>
+<li><a href="">Get-DomainOU</a></li>
+<li><a href="">Get-Domain</a></li>
+<li><a href="">Get-DomainController</a></li>
+<li><a href="">Get-DomainDNSRecord</a></li>
+<li><a href="">Get-DomainDNSZone</a></li>
+<li><a href="">Get-DomainObject</a></li>
+<li><a href="">Get-DomainObjectAcl</a></li>
+<li><a href="">Get-DomainSCCM</a></li>
+<li><a href="">Get-DomainRBCD</a></li>
+<li><a href="">Get-DomainObjectOwner</a></li>
+<li><a href="">Remove-DomainDNSRecord</a></li>
+<li><a href="">Remove-DomainComputer</a></li>
+<li><a href="">Remove-DomainGroupMember</a></li>
+<li><a href="">Remove-DomainOU</a></li>
+<li><a href="">Remove-DomainObjectAcl</a></li>
+<li><a href="">Remove-DomainObject</a></li>
+<li><a href=""></a></li>
+<li><a href=""></a></li>
+<li><a href=""></a></li>
+<li><a href=""></a></li>
 </ul>  
 
 </details>
 
-  - [Domain LDAP](https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions)
   - [GPO](https://github.com/aniqfakhrul/powerview.py/wiki/GPO-Functions)
   - [Computer Enumeration](https://github.com/aniqfakhrul/powerview.py/wiki/Computer-Enumeration-Functions)
   - [ADCS](https://github.com/aniqfakhrul/powerview.py/wiki/ADCS-Functions)
