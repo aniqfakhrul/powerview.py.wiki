@@ -55,41 +55,58 @@
 <details>
   <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/GPO-Functions">GPO</a></summary>
 <ul>
-<li><a href=""></a></li>
+<li><a href="">Get-DomainGPO</a></li>
+<li><a href="">Get-DomainGPOLocalGroup</a></li>
+<li><a href="">New-GPLink</a></li>
+<li><a href="">Remove-GPLink</a></li>
 </ul>  
 </details>
 
 <details>
   <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Computer-Enumeration-Functions">Computer Enumeration</a></summary>
 <ul>
-<li><a href=""></a></li>
+<li><a href="">Get-NetSession</a></li>
+<li><a href="">Get-NetShare</a></li>
+<li><a href="">Get-NetLoggedOn</a></li>
 </ul>  
 </details>
 
 <details>
   <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/ADCS-Functions">ADCS</a></summary>
 <ul>
-<li><a href=""></a></li>
+<li><a href="">Get-DomainCATemplate</a></li>
+<li><a href="">Get-DomainCA</a></li>
+<li><a href="">Remove-DomainCATemplate</a></li>
+<li><a href="">Set-DomainCATemplate</a></li>
+<li><a href="">Add-DomainCATemplate</a></li>
+<li><a href="">Add-DomainCATemplateAcl</a></li>
 </ul>  
 </details>
 
 <details>
   <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Exchange-Functions">Exchange</a></summary>
 <ul>
-<li><a href=""></a></li>
+<li><a href="">Get-ExchangeServer</a></li>
 </ul>  
 </details>
 
 <details>
   <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Domain-Trust-Functions">Domain Trust</a></summary>
 <ul>
-<li><a href=""></a></li>
+<li><a href="">Get-DomainTrust</a></li>
+<li><a href="">Get-DomainForeignUser</a></li>
+<li><a href="">Get-DomainForeignGroupMember</a></li>
 </ul>  
 </details>
 
 <details>
   <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Misc-Functions">Misc</a></summary>
 <ul>
-<li><a href=""></a></li>
+<li><a href="">ConvertFrom-SID</a></li>
+<li><a href="">ConvertFrom-UACValue</a></li>
+<li><a href="">Get-NamedPipes</a></li>
+<li><a href="">Invoke-Kerberoast</a></li>
+<li><a href="">Unlock-ADAccount</a></li>
+<li><a href="">Find-LocalAdminAccess</a></li>
 </ul>  
 </details>
