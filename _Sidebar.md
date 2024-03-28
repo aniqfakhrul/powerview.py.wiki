@@ -17,4 +17,5 @@
   - [Domain LDAP](https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions)
   - [Domain Trust](https://github.com/aniqfakhrul/powerview.py/wiki/Domain-Trust-Functions)
   - [GPO](https://github.com/aniqfakhrul/powerview.py/wiki/GPO-Functions)
+  - [Exchange](https://github.com/aniqfakhrul/powerview.py/wiki/Exchange-Functions)
   - [Misc](https://github.com/aniqfakhrul/powerview.py/wiki/Misc-Functions)
