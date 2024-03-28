@@ -1,5 +1,9 @@
 ### Supported Authentication
 
+|       Authentication        |        Flags          |         Port         |         Supported         |
+| :-------------------------: | :---------------------: | :-----------------------: | :-----------------------: |
+| `LDAP`                      |              `--use-ldap`         |                 `389`       |                 ✔️       |
+| `LDAPS`                      |              `--use-ldaps`         |                 `636`       |                 ✔️       |
 
 ### Examples
 
