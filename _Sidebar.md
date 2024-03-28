@@ -13,7 +13,7 @@
 # ⭐️ Available Modules
 
 <details>
-  <summary>Domain LDAP</summary>
+  <summary>[Domain LDAP](https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions)</summary>
   - [Domain LDAP](https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions)
 </details>
 
