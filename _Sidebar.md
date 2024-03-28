@@ -12,10 +12,10 @@
 
 # ⭐️ Available Modules
 
-  - [ADCS](https://github.com/aniqfakhrul/powerview.py/wiki/ADCS-Functions)
-  - [Computer Enumeration](https://github.com/aniqfakhrul/powerview.py/wiki/Computer-Enumeration-Functions)
   - [Domain LDAP](https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions)
-  - [Domain Trust](https://github.com/aniqfakhrul/powerview.py/wiki/Domain-Trust-Functions)
   - [GPO](https://github.com/aniqfakhrul/powerview.py/wiki/GPO-Functions)
+  - [Computer Enumeration](https://github.com/aniqfakhrul/powerview.py/wiki/Computer-Enumeration-Functions)
+  - [ADCS](https://github.com/aniqfakhrul/powerview.py/wiki/ADCS-Functions)
   - [Exchange](https://github.com/aniqfakhrul/powerview.py/wiki/Exchange-Functions)
+  - [Domain Trust](https://github.com/aniqfakhrul/powerview.py/wiki/Domain-Trust-Functions)
   - [Misc](https://github.com/aniqfakhrul/powerview.py/wiki/Misc-Functions)
