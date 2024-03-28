@@ -50,18 +50,46 @@
 <li><a href="">Add-DomainOU</a></li>
 <li><a href="">Add-DomainObjectAcl</a></li>
 </ul>  
-
 </details>
 
 <details>
   <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/GPO-Functions">GPO</a></summary>
-
 <ul>
 <li><a href=""></a></li>
 </ul>  
+</details>
 
-  - [Computer Enumeration](https://github.com/aniqfakhrul/powerview.py/wiki/Computer-Enumeration-Functions)
-  - [ADCS](https://github.com/aniqfakhrul/powerview.py/wiki/ADCS-Functions)
-  - [Exchange](https://github.com/aniqfakhrul/powerview.py/wiki/Exchange-Functions)
-  - [Domain Trust](https://github.com/aniqfakhrul/powerview.py/wiki/Domain-Trust-Functions)
-  - [Misc](https://github.com/aniqfakhrul/powerview.py/wiki/Misc-Functions)
+<details>
+  <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Computer-Enumeration-Functions">Computer Enumeration</a></summary>
+<ul>
+<li><a href=""></a></li>
+</ul>  
+</details>
+
+<details>
+  <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/ADCS-Functions">ADCS</a></summary>
+<ul>
+<li><a href=""></a></li>
+</ul>  
+</details>
+
+<details>
+  <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Exchange-Functions">Exchange</a></summary>
+<ul>
+<li><a href=""></a></li>
+</ul>  
+</details>
+
+<details>
+  <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Domain-Trust-Functions">Domain Trust</a></summary>
+<ul>
+<li><a href=""></a></li>
+</ul>  
+</details>
+
+<details>
+  <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Misc-Functions">Misc</a></summary>
+<ul>
+<li><a href=""></a></li>
+</ul>  
+</details>
