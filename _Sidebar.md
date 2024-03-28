@@ -2,7 +2,7 @@
 
   - [Introduction](https://github.com/aniqfakhrul/powerview.py/wiki)
   - [Installation Guide](https://github.com/aniqfakhrul/powerview.py/wiki/Installation-Guide)
-  - [Supported Authentication](https://github.com/aniqfakhrul/powerview.py/wiki/Installation-Guide)
+  - [Supported Authentication](https://github.com/aniqfakhrul/powerview.py/wiki/Supported-Authentication)
 
 # 💡 Use Cases
 
