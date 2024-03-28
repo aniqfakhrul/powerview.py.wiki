@@ -8,7 +8,7 @@
   - [Resource-based constrained (RBCD)](https://github.com/aniqfakhrul/powerview.py/wiki/PowerView.py-Use-Cases#resource-based-constrained-rbcd)
   - [Relay Over Internet](https://github.com/aniqfakhrul/powerview.py/wiki/PowerView.py-Use-Cases#relay-over-internet)
 
-# ⭐️ Powerview.py Modules
+# ⭐️ Available Modules
 
   - [ADCS](https://github.com/aniqfakhrul/powerview.py/wiki/ADCS-Functions)
   - [Computer Enumeration](https://github.com/aniqfakhrul/powerview.py/wiki/Computer-Enumeration-Functions)
