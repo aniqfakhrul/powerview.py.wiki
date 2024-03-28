@@ -5,6 +5,11 @@
   - [Supported Authentication](https://github.com/aniqfakhrul/powerview.py/wiki/Supported-Authentication)
   - [Cheatsheets](https://github.com/aniqfakhrul/powerview.py/wiki/Cheatsheets)
 
+# 💡 Use Cases
+
+  - [Resource-based constrained (RBCD)](https://github.com/aniqfakhrul/powerview.py/wiki/PowerView.py-Use-Cases#resource-based-constrained-rbcd)
+  - [Relay Over Internet](https://github.com/aniqfakhrul/powerview.py/wiki/PowerView.py-Use-Cases#relay-over-internet)
+
 # ⭐️ Available Modules
 
 <details>
@@ -106,7 +111,4 @@
 </ul>  
 </details>
 
-# 💡 Use Cases
 
-  - [Resource-based constrained (RBCD)](https://github.com/aniqfakhrul/powerview.py/wiki/PowerView.py-Use-Cases#resource-based-constrained-rbcd)
-  - [Relay Over Internet](https://github.com/aniqfakhrul/powerview.py/wiki/PowerView.py-Use-Cases#relay-over-internet)
