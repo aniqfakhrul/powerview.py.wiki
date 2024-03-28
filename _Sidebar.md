@@ -53,7 +53,13 @@
 
 </details>
 
-  - [GPO](https://github.com/aniqfakhrul/powerview.py/wiki/GPO-Functions)
+<details>
+  <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/GPO-Functions">GPO</a></summary>
+
+<ul>
+<li><a href=""></a></li>
+</ul>  
+
   - [Computer Enumeration](https://github.com/aniqfakhrul/powerview.py/wiki/Computer-Enumeration-Functions)
   - [ADCS](https://github.com/aniqfakhrul/powerview.py/wiki/ADCS-Functions)
   - [Exchange](https://github.com/aniqfakhrul/powerview.py/wiki/Exchange-Functions)
