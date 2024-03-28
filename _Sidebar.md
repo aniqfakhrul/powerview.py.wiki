@@ -14,7 +14,9 @@
 
 <details>
   <summary>[Domain LDAP](https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions)</summary>
-  - [Domain LDAP](https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions)
+
+<a href="https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions">Domain LDAP</a>
+
 </details>
 
   - [Domain LDAP](https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions)
