@@ -15,7 +15,11 @@
 <details>
   <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions">Domain LDAP</a></summary>
 
-<p><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions">Get-dasdasd</a></p>
+<ul>
+  <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions">Domain LDAP</a></li>
+  <li>Tea</li>
+  <li>Milk</li>
+</ul>  
 
 </details>
 
