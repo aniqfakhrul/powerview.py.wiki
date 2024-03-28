@@ -12,6 +12,11 @@
 
 # ⭐️ Available Modules
 
+<details>
+  <summary>Domain LDAP</summary>
+  - [Domain LDAP](https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions)
+</details>
+
   - [Domain LDAP](https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions)
   - [GPO](https://github.com/aniqfakhrul/powerview.py/wiki/GPO-Functions)
   - [Computer Enumeration](https://github.com/aniqfakhrul/powerview.py/wiki/Computer-Enumeration-Functions)
