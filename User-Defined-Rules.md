@@ -2,23 +2,31 @@
 
 <!---
 VULN-001 - https://www.tenable.com/indicators/ioa/I-Kerberoasting
-VULN-002 - https://www.tenable.com/indicators/ioe/ad/C-PASSWORD-DONT-EXPIRE
-VULN-003 - https://www.tenable.com/plugins/nessus/150489
-VULN-004 - 
+VULN-002 - https://www.tenable.com/indicators/ioa/I-Kerberoasting
+VULN-003 - https://www.tenable.com/indicators/ioe/ad/C-PASSWORD-DONT-EXPIRE
+VULN-004 - https://www.tenable.com/plugins/nessus/150489
+VULN-005 - https://www.cert.ssi.gouv.fr/uploads/ad_checklist.html#vuln_reversible_password
+VULN-006 - https://www.tenable.com/plugins/nessus/150485
+VULN-007 - https://www.tenable.com/indicators/ioe/ad/C-USER-PASSWORD
+VULN-008 - https://www.tenable.com/indicators/ioe/ad/C-SLEEPING-ACCOUNTS
+VULN-009 - https://www.tenable.com/plugins/nessus/150482
+VULN-010 - https://www.tenable.com/plugins/nessus/57608
+VULN-011 - XXXX
+VULN-012 - https://docs.tenable.com/identity-exposure/on-premises/3_59/Content/User/AttackPath/AllowedToAct.htm
 -->
 
 | Vuln ID | Name | Description | Severity | Key Conditions |
 |----|------|-------------|----------|----------------|
 | 001 | Kerberoastable | Kerberoastable account | Medium | - Has SPN<br>- Not disabled<br>- Not a computer account<br>- AdminCount != 1 |
-| 001 | Kerberoastable High Privilege | Kerberoastable high privilege account | Medium | - Has SPN<br>- AdminCount = 1<br>- Not disabled<br>- Not a computer account |
-| 002 | Password Never Expires | User account with password that never expires | Medium | - DONT_EXPIRE_PASSWORD flag<br>- Is user account<br>- Not MSOL_ account |
-| 003 | Password Not Required | User account with password not required | High | - PASSWD_NOTREQD flag<br>- Is user account<br>- Not disabled |
-| 004 | Admin with Reversible Encryption | Admin account with reversible encryption enabled | High | - ENCRYPTED_TEXT_PWD_ALLOWED flag<br>- Is user account<br>- Not disabled |
-| 005 | Unconstrained Delegation | Account has unconstrained delegation enabled | High | - TRUSTED_FOR_DELEGATION flag<br>- Not disabled |
-| 006 | Old Password | Account with old password (>90 days) | Medium | - Password last set > 90 days<br>- Is user account<br>- Not disabled |
-| 007 | Inactive Account | Inactive account (no login >30 days) | Low | - Last logon > 30 days<br>- Is user account<br>- Not disabled |
+| 002 | Kerberoastable High Privilege | Kerberoastable high privilege account | Medium | - Has SPN<br>- AdminCount = 1<br>- Not disabled<br>- Not a computer account |
+| 003 | Password Never Expires | User account with password that never expires | Medium | - DONT_EXPIRE_PASSWORD flag<br>- Is user account<br>- Not MSOL_ account |
+| 004 | Password Not Required | User account with password not required | High | - PASSWD_NOTREQD flag<br>- Is user account<br>- Not disabled |
+| 005 | Admin with Reversible Encryption | Admin account with reversible encryption enabled | Informational| - ENCRYPTED_TEXT_PWD_ALLOWED flag<br>- Is user account<br>- Not disabled |
+| 006 | Unconstrained Delegation | Account has unconstrained delegation enabled | High | - TRUSTED_FOR_DELEGATION flag<br>- Not disabled |
+| 007 | Old Password | Account with old password (>90 days) | Medium | - Password last set > 90 days<br>- Is user account<br>- Not disabled |
+| 008 | Inactive Account | Inactive account (no login >30 days) | Medium | - Last logon > 30 days<br>- Is user account<br>- Not disabled |
 | 009 | ASREPRoastable | User account does not require Kerberos preauthentication | High | - DONT_REQ_PREAUTH flag<br>- Is user account<br>- Not disabled |
-| 010 | SMB Signing Disabled | Computer with SMB signing disabled | High | - Has DNS hostname<br>- Has operating system<br>- Not disabled |
+| 010 | SMB Signing Disabled | Computer with SMB signing disabled | Medium| - Has DNS hostname<br>- Has operating system<br>- Not disabled |
 | 011 | Constrained Delegation | Account configured for constrained delegation | Medium | - Has msDS-AllowedToDelegateTo<br>- Not disabled |
 | 012 | Resource Based Constrained Delegation | Account vulnerable to resource-based constrained delegation | High | - Has msDS-AllowedToActOnBehalfOfOtherIdentity<br>- Not disabled |
 | 013 | Empty Password | Account with empty password | Critical | - PASSWD_NOTREQD flag<br>- pwdLastSet = 0<br>- Not disabled |
