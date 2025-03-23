@@ -2,6 +2,10 @@
 
 | ID | Name | Description | Severity | Key Conditions |
 |----|------|-------------|----------|----------------|
+<!---
+your comment goes here
+and here
+-->
 | VULN-001 | Kerberoastable | Kerberoastable account | Medium | - Has SPN<br>- Not disabled<br>- Not a computer account<br>- AdminCount != 1 |
 | VULN-001 | Kerberoastable High Privilege | Kerberoastable high privilege account | Medium | - Has SPN<br>- AdminCount = 1<br>- Not disabled<br>- Not a computer account |
 | VULN-002 | Password Never Expires | User account with password that never expires | Low | - DONT_EXPIRE_PASSWORD flag<br>- Is user account<br>- Not MSOL_ account |
