@@ -2,13 +2,16 @@
 
 <!---
 VULN-001 - https://www.tenable.com/indicators/ioa/I-Kerberoasting
+VULN-002 - https://www.tenable.com/indicators/ioe/ad/C-PASSWORD-DONT-EXPIRE
+VULN-003 - https://www.tenable.com/plugins/nessus/150489
+VULN-004 - 
 -->
 
 | ID | Name | Description | Severity | Key Conditions |
 |----|------|-------------|----------|----------------|
 | VULN-001 | Kerberoastable | Kerberoastable account | Medium | - Has SPN<br>- Not disabled<br>- Not a computer account<br>- AdminCount != 1 |
 | VULN-001 | Kerberoastable High Privilege | Kerberoastable high privilege account | Medium | - Has SPN<br>- AdminCount = 1<br>- Not disabled<br>- Not a computer account |
-| VULN-002 | Password Never Expires | User account with password that never expires | Low | - DONT_EXPIRE_PASSWORD flag<br>- Is user account<br>- Not MSOL_ account |
+| VULN-002 | Password Never Expires | User account with password that never expires | Medium | - DONT_EXPIRE_PASSWORD flag<br>- Is user account<br>- Not MSOL_ account |
 | VULN-003 | Password Not Required | User account with password not required | High | - PASSWD_NOTREQD flag<br>- Is user account<br>- Not disabled |
 | VULN-004 | Admin with Reversible Encryption | Admin account with reversible encryption enabled | High | - ENCRYPTED_TEXT_PWD_ALLOWED flag<br>- Is user account<br>- Not disabled |
 | VULN-005 | Unconstrained Delegation | Account has unconstrained delegation enabled | High | - TRUSTED_FOR_DELEGATION flag<br>- Not disabled |
