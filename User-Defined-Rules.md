@@ -1,8 +1,7 @@
 ## Current Built-in Rules
 
 <!---
-your comment goes here
-and here
+VULN-001 - https://www.tenable.com/indicators/ioa/I-Kerberoasting
 -->
 
 | ID | Name | Description | Severity | Key Conditions |
