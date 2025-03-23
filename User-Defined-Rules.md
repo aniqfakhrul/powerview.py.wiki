@@ -22,3 +22,20 @@
 | VULN-020 | Admin Account Delegation | Admin account with delegation enabled | High | - Member of Domain Admins<br>- NOT_DELEGATED flag not set<br>- Not disabled |
 | VULN-021 | Default KRBTGT Password | KRBTGT account password may never have been changed | Critical | - Is krbtgt account<br>- Password older than 180 days |
 | VULN-022 | RODC Password Replication | Sensitive account allowed for password replication to RODCs | High | - In Allowed RODC Password Replication Group<br>- Member of Domain Admins<br>- Not disabled |
+| VULN-023 | DNS Zone Transfer | DNS zone allows zone transfers to any server | Medium | - Is dnsZone object<br>- Has allowedTransferIPs |
+| VULN-024 | Weak Certificate Template | Certificate template with vulnerable configuration | High | - Is pKICertificateTemplate<br>- msPKI-Certificate-Name-Flag = 1 |
+| VULN-025 | GPO with CPassword | Group Policy with potential cpassword attribute | High | - Is groupPolicyContainer |
+| VULN-026 | High Machine Account Quota | Domain with high machine account quota | Medium | - Is domainDNS<br>- ms-DS-MachineAccountQuota > 0 |
+| VULN-029 | Weak Password Policy | Domain with weak minimum password length | Low | - Is domainDNS<br>- minPwdLength < 8 |
+| VULN-030 | No Lockout Policy | Domain without account lockout policy | Medium | - Is domainDNS<br>- lockoutThreshold = 0 |
+| VULN-031 | Short Password Age | Domain with short maximum password age | Medium | - Is domainDNS<br>- maxPwdAge ≤ 30 days<br>- maxPwdAge ≠ 0 |
+| VULN-034 | Home Dir on SYSVOL | User with home directory on SYSVOL | High | - Is user<br>- homeDirectory contains "sysvol"<br>- Not disabled |
+| VULN-035 | Inactive Schema Admin | Inactive Schema Admins account | High | - Member of Schema Admins<br>- Last logon > 90 days<br>- Not disabled |
+| VULN-036 | Script Path in GPO | GPO with potentially malicious script path | Medium | - Is groupPolicyContainer<br>- displayName contains "script" |
+| VULN-037 | Weak SPN Configuration | Service account with weak SPN configuration | Medium | - Has MSSQL SPN<br>- Is user account<br>- Not disabled |
+| VULN-038 | DNSAdmin Privilege Escalation | User in DnsAdmins group | High | - Member of DnsAdmins<br>- Is user<br>- Not in Domain Admins<br>- Not disabled |
+| VULN-039 | Weak Password Complexity | Domain with password complexity disabled | Critical | - Is domainDNS<br>- pwdProperties missing complexity flag |
+| VULN-040 | Password Not Required + Enabled | User with PASSWORD_NOT_REQUIRED flag and enabled | Critical | - Is user<br>- Has UF_PASSWD_NOTREQD flag<br>- Account enabled |
+| VULN-041 | Multiple Risky UAC Flags | User account with multiple risky UAC settings | High | - Is user<br>- Has risky UAC flags<br>- Account enabled |
+| VULN-042 | DC Weak Crypto | Domain controller with weak cryptography | High | - Is computer<br>- Is domain controller<br>- Missing AES encryption support |
+| VULN-043 | Inactive Privileged Account | Inactive account in privileged groups | High | - Last logon > 90 days<br>- Account enabled<br>- Is user |
