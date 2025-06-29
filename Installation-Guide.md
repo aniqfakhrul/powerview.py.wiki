@@ -1,9 +1,9 @@
-### Installation
+## Installation
 Since powerview.py now supports Channel Binding and Seal and Sign, [gssapi](https://github.com/sigmaris/python-gssapi) is part of the dependencies which requires `libkrb5-dev` package from apt.
 * Pypi
 ```bash
 sudo apt install libkrb5-dev
-pip3 install powerview --break-system-packages
+pip3 install powerview
 ```
 
 * Pipx
@@ -12,14 +12,14 @@ sudo apt install libkrb5-dev
 pipx install "git+https://github.com/aniqfakhrul/powerview.py"
 ```
 
+* UV
+```bash
+uv tool install git+https://github.com/aniqfakhrul/powerview.py
+```
+
 * curl
 ```
 curl -L powerview.sh | sh
-```
-
-* uv
-```
-uv tool install git+https://github.com/aniqfakhrul/powerview.py
 ```
 
 * Nix
@@ -28,8 +28,8 @@ uv tool install git+https://github.com/aniqfakhrul/powerview.py
     3. You can use the command below.
 ```bash
 nix shell github:aniqfakhrul/powerview.py
-
 ```
+
 * Manual
 ```
 git clone https://github.com/aniqfakhrul/powerview.py
@@ -40,3 +40,7 @@ sudo apt install libkrb5-dev
 > [!NOTE]
 > In case the installation throws error regarding `gssapi` library. You might need to install `libkrb5-dev` (Debian/Ubuntu) or `krb5-devel` (CentOS)
 > `sudo apt install libkrb5-dev`
+
+## Basic Usage
+> [!NOTE]
+> Note that some of the kerberos functions are still not functioning well just yet but it'll still do most of the works. Detailed usage can be found in [Wiki](https://github.com/aniqfakhrul/powerview.py/wiki) section
