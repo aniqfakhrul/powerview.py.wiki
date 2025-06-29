@@ -1,9 +1,9 @@
-Welcome to the Powerview.py wiki!
-
 <p align="center">
     <img style="width: 800px;" alt="Powerview.py" src="https://github.com/user-attachments/assets/11771cef-66dc-407c-aae3-7e1c879723c5" />
 </p>
 <hr />
+
+Welcome to the Powerview.py wiki!
 
 ## What is Powerview.py?
 
