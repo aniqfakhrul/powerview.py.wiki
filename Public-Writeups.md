@@ -6,7 +6,17 @@
 
 ## 📚 Table of Contents
 
+- [🧪 HackTheBox Machines](#hackthebox-machines)
 - [🛠️ CVE or Exploits](#️cve-or-exploits)
+
+---
+
+## 🧪 HackTheBox Machines
+
+### 🎯 Rebound
+
+- 📄 [arz101's Rebound Writeup](https://arz101.medium.com/hackthebox-rebound-8d45b49f3080)
+- 📄 [arth0s's Rebound Writeup](https://arth0s.medium.com/hackthebox-rebound-write-up-insane-ab8eb3679bff)
 
 ---
 
