@@ -10,6 +10,7 @@
 | `AES`                      |    `--aes-key`         |        `XXXX`       |           ✔️              |
 | `Kerberos`                      |    `--kerberos`, `-k`         |        `XXXX`       |           ✔️              |
 | `PFX`                      |    `--pfx`         |        `XXXX`       |           ✔️              |
+| `ADWS`                      |    `--use-adws`         |        `9389`       |           ✔️              |
 | `XXXX`                      |    `XXXX`         |        `XXXX`       |           ❌          |
 
 ### Examples
@@ -69,3 +70,13 @@ powerview domain.local/user:'Password123!'@10.10.10.10 -k
 ```
 
 - `--pfx` 
+
+```c
+powerview 10.10.10.10 --pfx administrator.pfx
+```
+
+- `--use-adws`(Port 9389)
+
+```c
+powerview domain.local/user:'Password123!'@10.10.10.10 --use-adws
+```
