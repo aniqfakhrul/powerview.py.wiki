@@ -40,7 +40,3 @@ sudo apt install libkrb5-dev
 > [!NOTE]
 > In case the installation throws error regarding `gssapi` library. You might need to install `libkrb5-dev` (Debian/Ubuntu) or `krb5-devel` (CentOS)
 > `sudo apt install libkrb5-dev`
-
-## Basic Usage
-> [!NOTE]
-> Note that some of the kerberos functions are still not functioning well just yet but it'll still do most of the works. Detailed usage can be found in [Wiki](https://github.com/aniqfakhrul/powerview.py/wiki) section
