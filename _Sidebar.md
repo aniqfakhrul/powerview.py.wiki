@@ -5,6 +5,7 @@
   - [Supported Authentication](https://github.com/aniqfakhrul/powerview.py/wiki/Supported-Authentication)
   - [Cheatsheets](https://github.com/aniqfakhrul/powerview.py/wiki/Cheatsheets)
   - [User Defined Rules](https://github.com/aniqfakhrul/powerview.py/wiki/User-Defined-Rules)
+  - [Public Writeups](https://github.com/aniqfakhrul/powerview.py/wiki/Public-Writeups)
 
 # 💡 Use Cases
 
