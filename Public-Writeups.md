@@ -8,15 +8,22 @@
 
 - [🧪 HackTheBox Machines](#hackthebox-machines)
 - [🛠️ CVE or Exploits](#️cve-or-exploits)
+- [🚩 CTF Machines](#ctf-machines)
 
 ---
 
 ## 🧪 HackTheBox Machines
 
+### 🎯 EscapeTwo
+
+- 📄 [blind0bandit's EscapeTwo Writeup](https://blind0bandit.gitbook.io/blog/windows-machines/easy/htb-escapetwo)
+
 ### 🎯 Rebound
 
 - 📄 [arz101's Rebound Writeup](https://arz101.medium.com/hackthebox-rebound-8d45b49f3080)
 - 📄 [arth0s's Rebound Writeup](https://arth0s.medium.com/hackthebox-rebound-write-up-insane-ab8eb3679bff)
+- 📄 [0xdf's Rebound Writeup](https://0xdf.gitlab.io/2024/03/30/htb-rebound.html)
+- 📄 [fdlucifer's Rebound Writeup](https://fdlucifer.github.io/2024/04/01/rebound/)
 
 ---
 
@@ -25,3 +32,9 @@
 ### 🔓 BadSuccessor - Abusing DMSA
 
 - 📄 [Operationalizing the BadSuccessor: Abusing DMSA for Domain Privilege Escalation](https://medium.com/seercurity-spotlight/operationalizing-the-badsuccessor-abusing-dmsa-for-domain-privilege-escalation-429cefc36187)
+
+## 🚩 CTF Machines
+
+### HTB Business CTF 2024 - Bulwark
+
+- 📄 [HTB Business CTF 2024 - Bulwark](https://gmo-cybersecurity.com/blog/htb-ctf-2024-bulwark-writeup/)
