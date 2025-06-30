@@ -35,6 +35,6 @@
 
 ## 🚩 CTF Machines
 
-### HTB Business CTF 2024 - Bulwark
+### 🏳️ HTB Business CTF 2024 - Bulwark
 
 - 📄 [HTB Business CTF 2024 - Bulwark](https://gmo-cybersecurity.com/blog/htb-ctf-2024-bulwark-writeup/)
