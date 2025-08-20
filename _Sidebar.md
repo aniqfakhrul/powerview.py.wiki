@@ -123,7 +123,7 @@
 - [Usage](https://github.com/aniqfakhrul/powerview.py/wiki/Web-UI/Usage)
 
 <details>
-  <summary>API Documentation</summary>
+  <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation">API Documentation</a></summary>
   <ul>
     <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation">API Documentation</a></li>
     <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#health">Health</a></li>
