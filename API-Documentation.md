@@ -4,36 +4,17 @@ This document describes all HTTP APIs supported by powerview.
 
 Most endpoints accept and return JSON unless otherwise specified. When Basic Auth is configured at launch, all routes require it.
 
-## Table of Contents
-
-- Health
-- Server and Schema Info
-- Settings
-- Connection and Domain Info
-- Generic Operation Wrappers
-- Command Execution
-- Constants
-- Cache
-- Logs and History
-- LDAP Session Control
-- SMB Connection and Sessions
-- SMB Shares and Files
-- SMB ACL Management
-- SMB Search
-- Impersonation
-- Computer Control
-- Error Handling
-
 ---
 
 ## Parameter conventions
 
-- Optional parameters are labeled as "optional".
-- Defaults are shown as `default: <value>`.
-- Each endpoint includes a Parameters section with:
-  - required: comma-separated list of required parameter names
-  - optional: bullets with name and default, plus brief note when helpful
-- Example JSON payloads contain no inline comments; notes and constraints are listed under the Parameters section.
+> [!note]
+> - Optional parameters are labeled as "optional".
+> - Defaults are shown as `default: <value>`.
+> - Each endpoint includes a Parameters section with:
+> - required: comma-separated list of required parameter names
+> - optional: bullets with name and default, plus brief note when helpful
+> - Example JSON payloads contain no inline comments; notes and constraints are listed under the Parameters section.
 
 <details>
 <summary><strong>GET</strong> <code>/health</code> - Liveness check</summary>
@@ -43,9 +24,7 @@ Most endpoints accept and return JSON unless otherwise specified. When Basic Aut
 
 | Code | Response body |
 | --- | --- |
-| 200 | ```json
-{ "status": "ok" }
-``` |
+| 200 | `{ "status": "ok" }` |
 
 </details>
 
@@ -81,7 +60,7 @@ Most endpoints accept and return JSON unless otherwise specified. When Basic Aut
 
 | Code | Response body |
 | --- | --- |
-| 200 | `vars(self.powerview.args)` |
+| 200 | `{"auth_aes_key":null,"dc_ip":"10.10.10.10","debug":true,"domain":"wonka.local","hashes":null,"keepalive_interval":0,"ldap_address":"10.10.10.10","lmhash":"","max_connections":10,"mcp":false,"mcp_host":"127.0.0.1","mcp_name":"PowerView","mcp_path":"/powerview","mcp_port":8080,"nameserver":null,"no_admin_check":false,"no_cache":true,"no_pass":false,"no_vuln_check":false,"nthash":"","obfuscate":false,"password":"P@$$w0rd!xyz","pfx":null,"pool_cleanup_interval":0,"port":null,"query":null,"raw":false,"relay":false,"relay_host":"0.0.0.0","relay_port":80,"stack_trace":false,"target":"example.local/john.doe:Pasword1234@10.10.10.10","use_adws":false,"use_channel_binding":false,"use_gc":false,"use_gc_ldaps":false,"use_kerberos":false,"use_ldap":false,"use_ldaps":false,"use_sign_and_seal":false,"use_simple_auth":false,"use_system_ns":true,"username":"Administrator","web":true,"web_auth":null,"web_host":"0.0.0.0","web_port":5000}` |
 
 </details>
 
@@ -119,7 +98,7 @@ Most endpoints accept and return JSON unless otherwise specified. When Basic Aut
 
 | Code | Response body |
 | --- | --- |
-| 200 | `{ "domain": "...", "username": "...", "is_admin": true, "status": "OK", "protocol": "...", "ldap_address": "...", "nameserver": "..." }` |
+| 200 | `{"domain":"example.lab","is_admin":true,"ldap_address":"10.10.10.10","nameserver":"127.0.0.53","protocol":"LDAPS","status":"OK","username":"10.10.10.10"}` |
 
 </details>
 
