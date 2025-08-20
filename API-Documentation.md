@@ -884,6 +884,8 @@ Most endpoints accept and return JSON unless otherwise specified. When Basic Aut
 
 </details>
 
+<details>
+
 # Error Handling
 - On errors, endpoints return `{ "error": "<message>" }` with appropriate 4xx/5xx.
 - Some endpoints return `status: "KO"` on operational failures with 400.
