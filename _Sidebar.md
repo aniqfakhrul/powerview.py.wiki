@@ -115,3 +115,20 @@
 </details>
 
 
+# 🔌 Web API
+
+  - [API Documentation](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API)
+  - [Health](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#health)
+  - [Server & Schema Info](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#server-and-schema-info)
+  - [Settings](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#settings)
+  - [Connection & Domain Info](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#connection-and-domain-info)
+  - [Generic Operation Wrappers](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#generic-operation-wrappers)
+  - [Command Execution](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#command-execution)
+  - [Constants](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#constants)
+  - [Logs & History](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#logs-and-history)
+  - [LDAP Session Control](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#ldap-session-control)
+  - [SMB: Connection & Sessions](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#smb-connection-and-sessions)
+  - [SMB: Shares & Files](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#smb-shares-and-files)
+  - [SMB: ACL Management](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#smb-acl-management)
+  - [SMB: Search](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#smb-search)
+  - [Computer Control](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#computer-control)
