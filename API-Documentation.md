@@ -6,382 +6,913 @@ Most endpoints accept and return JSON unless otherwise specified. When Basic Aut
 
 ## Table of Contents
 
-- [Health](#health)
-- [Server and Schema Info](#server-and-schema-info)
-- [Settings](#settings)
-- [Connection and Domain Info](#connection-and-domain-info)
-- [Generic Operation Wrappers](#generic-operation-wrappers)
-- [Command Execution](#command-execution)
-- [Constants](#constants)
-- [Cache](#cache)
-- [Logs and History](#logs-and-history)
-- [LDAP Session Control](#ldap-session-control)
-- [SMB Connection and Sessions](#smb-connection-and-sessions)
-- [SMB Shares and Files](#smb-shares-and-files)
-- [SMB ACL Management](#smb-acl-management)
-- [SMB Search](#smb-search)
-- [Impersonation](#impersonation)
-- [Computer Control](#computer-control)
+- Health
+- Server and Schema Info
+- Settings
+- Connection and Domain Info
+- Generic Operation Wrappers
+- Command Execution
+- Constants
+- Cache
+- Logs and History
+- LDAP Session Control
+- SMB Connection and Sessions
+- SMB Shares and Files
+- SMB ACL Management
+- SMB Search
+- Impersonation
+- Computer Control
+- Error Handling
 
 ---
 
-## Health
+## Parameter conventions
 
-GET `/health`
+- Optional parameters are labeled as "optional".
+- Defaults are shown as `default: <value>`.
+- Each endpoint includes a Parameters section with:
+  - required: comma-separated list of required parameter names
+  - optional: bullets with name and default, plus brief note when helpful
+- Example JSON payloads contain no inline comments; notes and constraints are listed under the Parameters section.
+
+<details>
+<summary><strong>GET</strong> <code>/health</code> - Liveness check</summary>
 
 - Description: Liveness check.
-- Response 200: `{ "status": "ok" }`
+- Responses:
 
----
+| Code | Response body |
+| --- | --- |
+| 200 | ```json
+{ "status": "ok" }
+``` |
 
-## Server and Schema Info
+</details>
 
-GET `/api/server/info`
+<details>
+<summary><strong>GET</strong> <code>/api/server/info</code> - Server info</summary>
 
 - Description: Returns server information from the active connection.
-- Response 200: JSON object returned by `conn.get_server_info()`.
+- Responses:
 
-GET `/api/server/schema`
+| Code | Response body |
+| --- | --- |
+| 200 | JSON object from `conn.get_server_info()` |
+
+</details>
+
+<details>
+<summary><strong>GET</strong> <code>/api/server/schema</code> - Schema info</summary>
 
 - Description: Returns schema information from the active connection.
-- Response 200: JSON object returned by `conn.get_schema_info()`.
+- Responses:
 
----
+| Code | Response body |
+| --- | --- |
+| 200 | JSON object from `conn.get_schema_info()` |
 
-## Settings
+</details>
 
-GET `/api/settings`
+<details>
+<summary><strong>GET</strong> <code>/api/settings</code> - Read settings</summary>
 
 - Description: Returns the current Powerview settings/arguments.
-- Response 200: `vars(self.powerview.args)`
+- Responses:
 
-POST `/api/set/settings`
+| Code | Response body |
+| --- | --- |
+| 200 | `vars(self.powerview.args)` |
 
-- Description: Updates key runtime settings and reinitializes LDAP extended ops.
-- Body JSON (optional):
-  - `obfuscate` (bool)
-  - `no_cache` (bool)
-  - `no_vuln_check` (bool)
-- Response 200: `{ "status": "OK" }`
-- Response 400: `{ "error": "..." }`
+</details>
 
----
+<details>
+<summary><strong>POST</strong> <code>/api/set/settings</code> - Update settings</summary>
 
-## Connection and Domain Info
+- Request:
+```json
+{
+  "obfuscate": false,
+  "no_cache": false,
+  "no_vuln_check": false
+}
+```
+- Parameters:
+  - required: none
+  - optional:
+    - obfuscate (default: false)
+    - no_cache (default: false)
+    - no_vuln_check (default: false)
+- Responses:
 
-GET `/api/connectioninfo`
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "OK" }` |
+| 400 | `{ "error": "..." }` |
+
+</details>
+
+<details>
+<summary><strong>GET</strong> <code>/api/connectioninfo</code> - Connection info</summary>
 
 - Description: Returns connection and user context info.
-- Response 200 JSON fields: `domain`, `username`, `is_admin`, `status` (OK|KO), `protocol`, `ldap_address`, `nameserver`.
+- Responses:
 
-GET `/api/get/domaininfo`
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "domain": "...", "username": "...", "is_admin": true, "status": "OK", "protocol": "...", "ldap_address": "...", "nameserver": "..." }` |
+
+</details>
+
+<details>
+<summary><strong>GET</strong> <code>/api/get/domaininfo</code> - Domain info</summary>
 
 - Description: Returns basic domain info.
-- Response 200: `{ "domain", "root_dn", "dc_dnshostname", "flatName" }`
+- Responses:
 
----
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "domain": "...", "root_dn": "...", "dc_dnshostname": "...", "flatName": "..." }` |
 
-## Generic Operation Wrappers
+</details>
 
-These wrappers invoke `PowerView` methods dynamically.
+<details>
+<summary><strong>Dynamic API Wrappers</strong> - All supported methods</summary>
 
-- GET/POST `/api/get/<method>` → calls `powerview.get_<method>(**params)`
-- POST `/api/set/<method>` → calls `powerview.set_<method>(**params)`
-- POST `/api/add/<method>` → calls `powerview.add_<method>(**params)`
-- POST `/api/remove/<method>` → calls `powerview.remove_<method>(**params)`
-- POST `/api/invoke/<method>` → calls `powerview.invoke_<method>(**params)`
-- POST `/api/start/<method>` → calls `powerview.start_<method>(**params)`
-- POST `/api/stop/<method>` → calls `powerview.stop_<method>(**params)`
-- POST `/api/convertfrom/<method>` → calls `powerview.convertfrom_<method>(**params)`
-- POST `/api/convertto/<method>` → calls `powerview.convertto_<method>(**params)`
+- Description: The following endpoints call corresponding `PowerView` functions via:
+  - GET/POST `/api/get/<method>`
+  - POST `/api/set/<method>`
+  - POST `/api/add/<method>`
+  - POST `/api/remove/<method>`
+  - POST `/api/invoke/<method>`
+  - POST `/api/start/<method>`
+  - POST `/api/stop/<method>`
+  - POST `/api/convertfrom/<method>`
+  - POST `/api/convertto/<method>`
 
 > [!note]
-> For GET routes, parameters may be passed via query string; for POST, via JSON body.
-> If the JSON includes an `args` object, it is converted to an `argparse.Namespace` and passed as `args`.
-> Response: JSON serialization of the return value; `{ "error": "..." }` with 4xx on errors.
+> For GET routes, parameters may be passed via query string; for POST, via JSON body. If the JSON includes an `args` object, it is converted to an `argparse.Namespace` and passed as `args`. Response values are serialized; errors return `{ "error": "..." }` with 4xx.
 
----
+- get_ methods: `domain_connection`, `object_across_domains`, `domain_sid`, `target_domain`, `admin_status`, `server_dns`, `domain_powerview`, `domainuser`, `localuser`, `domaincontroller`, `domainobject`, `domainobjectowner`, `domainou`, `domainobjectacl`, `domaincomputer`, `domaingmsa`, `domainrbcd`, `domainwds`, `domaingroup`, `domainforeigngroupmember`, `domainforeignuser`, `domaingroupmember`, `domaingpo`, `domaingpolocalgroup`, `domaingposettings`, `domaintrust`, `domain`, `domaindnszone`, `domaindnsrecord`, `domainsccm`, `domainsccmdatalib`, `domainca`, `domaincatemplate`, `domaindmsa`, `namedpipes`, `regloggedon`, `netloggedon`, `netcomputerinfo`, `netshare`, `netservice`, `netterminalsession`, `netprocess`, `netsession`, `domaintrustkey`, `exchangeserver`, `exchangemailbox`, `exchangedatabase`, `exchangepermissions`.
 
-## Command Execution
+- set_ methods: `domainrbcd`, `domainobjectowner`, `domaincatemplate`, `domaindnsrecord`, `domainuserpassword`, `domaincomputerpassword`, `domainobject`, `domainobjectdn`, `netservice`.
 
-POST `/api/execute`
+- add_ methods: `domain_connection`, `primary_domain_to_pool`, `domaingmsa`, `domaingpo`, `domainou`, `gplink`, `domaincatemplateacl`, `domaincatemplate`, `domaingroupmember`, `domaingroup`, `domainuser`, `domainobjectacl`, `domaindnsrecord`, `domaindmsa`, `domaincomputer`, `netservice`.
 
-- Description: Parses a PowerView CLI command string and executes it.
-- Body JSON: `{ "command": "<pv command>" }`
-- Response 200: `{ "result": <serialized>, "pv_args": { ...parsed args... } }`
-- Response 400/500: `{ "error": "..." }`
+- remove_ methods: `domainobject`, `domaingmsa`, `domaincatemplate`, `domainou`, `gplink`, `domaindnsrecord`, `domaingroupmember`, `domainuser`, `domainobjectacl`, `domaincomputer`, `domaindmsa`, `netservice`, `netterminalsession`, `netsession`.
 
----
+- invoke_ methods: `dfscoerce`, `printerbug`, `asreproast`, `kerberoast`, `messagebox`, `badsuccessor`.
 
-## Constants
+- start_ methods: `netservice`.
 
-GET `/api/constants?get=uac`
+- stop_ methods: `netservice`, `computer`, `netprocess`.
 
-- Description: Returns constant maps.
+- convertfrom_ methods: `uacvalue`, `sid`.
+
+- convertto_ methods: `uacvalue`, `sid`.
+
+</details>
+
+<details>
+<summary><strong>Responses</strong> - Dynamic API Wrappers</summary>
+
+| Code | Response body |
+| --- | --- |
+| 200 | Serialized result of the invoked `PowerView` method |
+| 400 | `{ "error": "..." }` |
+| 404 | `{ "error": "Method <name> not found" }` |
+
+</details>
+
+<details>
+<summary><strong>POST</strong> <code>/api/execute</code> - Execute PowerView command</summary>
+
+- Request:
+```json
+{ "command": "get-domainuser -properties name" }
+```
+- Parameters:
+  - required: command
+  - optional: none
+- Responses:
+
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "result": <serialized>, "pv_args": { ... } }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
+
+</details>
+
+<details>
+<summary><strong>GET</strong> <code>/api/constants</code> - Constants map</summary>
+
 - Query (optional):
-  - `get=uac` → returns `UAC` dictionary.
-- Response 200: JSON map or `{}` if unsupported key.
+  - `get=uac` → returns UAC dictionary
+- Responses:
 
----
+| Code | Response body |
+| --- | --- |
+| 200 | JSON map or `{}` |
 
-## Cache
+</details>
 
-GET `/api/clear-cache`
+<details>
+<summary><strong>GET</strong> <code>/api/clear-cache</code> - Clear caches</summary>
 
 - Description: Clears internal caches.
-- Response: `200 { "status": "OK" }` or `400 { "status": "KO" }`
+- Responses:
 
----
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "OK" }` |
+| 400 | `{ "status": "KO" }` |
 
-## Logs and History
+</details>
 
-GET `/api/logs`
+<details>
+<summary><strong>GET</strong> <code>/api/logs</code> - Paginated logs</summary>
 
-- Description: Paged server log reader.
-- Query (optional):
-  - `page` (int, default 1)
-  - `limit` (int, default 10, max 100)
-- Response 200: `{ logs: [ { timestamp, user, log_type, debug_message } ], total, page, limit }`
+- Query (optional): `page` (default 1), `limit` (default 10, max 100)
+- Responses:
 
-GET `/api/history`
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "logs": [ ... ], "total": 123, "page": 1, "limit": 10 }` |
+| 500 | `{ "error": "..." }` |
+
+</details>
+
+<details>
+<summary><strong>GET</strong> <code>/api/history</code> - Command history</summary>
 
 - Description: Returns last 50 CLI history entries.
-- Response 200: `{ "result": ["..."] }`
+- Responses:
 
----
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "result": ["..."] }` |
+| 500 | `{ "error": "..." }` |
 
-## LDAP Session Control
+</details>
 
-GET `/api/ldap/rebind`
+<details>
+<summary><strong>GET</strong> <code>/api/ldap/rebind</code> - Rebind LDAP</summary>
 
-- Description: Rebind/reset LDAP connection.
-- Response: `200 { "status": "OK" }` or `400 { "status": "KO" }`
+- Responses:
 
-GET `/api/ldap/close`
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "OK" }` |
+| 400 | `{ "status": "KO" }` |
 
-- Description: Close LDAP connection.
-- Response: `200 { "status": "OK" }` or `400 { "status": "KO" }`
+</details>
 
----
+<details>
+<summary><strong>GET</strong> <code>/api/ldap/close</code> - Close LDAP</summary>
 
-## SMB Connection and Sessions
+- Responses:
 
-POST `/api/smb/connect`
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "OK" }` |
+| 400 | `{ "status": "KO" }` |
 
-- Body JSON:
-  - required: `computer`
-  - optional: `username`, `password`, `domain`, `lmhash`, `nthash`, `aesKey`
+</details>
+
+<details>
+<summary><strong>POST</strong> <code>/api/smb/connect</code> - Connect SMB</summary>
+
+- Request:
+```json
+{
+  "computer": "host.example.com",
+  "username": "DOMAIN/user",
+  "password": "pass",
+  "domain": "DOMAIN",
+  "lmhash": null,
+  "nthash": null,
+  "aesKey": null
+}
+```
+- Parameters:
+  - required: computer
+  - optional:
+    - username (default: null)
+    - password (default: null)
+    - domain (default: null)
+    - lmhash (default: null)
+    - nthash (default: null)
+    - aesKey (default: null)
+- Responses:
+
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "connected", "host": "..." }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
+
 > [!note]
-> `username` may be `DOMAIN\\user` or `DOMAIN/user`. When using Kerberos, the host must be resolvable to FQDN.
-- Response 200: `{ status: "connected", host }`
+> `username` may be `DOMAIN\\user` or `DOMAIN/user`. When using Kerberos, the host must resolve to an FQDN.
 
-POST `/api/smb/reconnect`
+</details>
 
-- Body JSON:
-  - required: `computer`
-- Description: Reconnect using stored credentials if available.
-- Response 200: `{ status: "reconnected", host, used_stored_creds: bool }`
+<details>
+<summary><strong>POST</strong> <code>/api/smb/reconnect</code> - Reconnect SMB</summary>
 
-POST `/api/smb/disconnect`
+- Request:
+```json
+{ "computer": "host.example.com" }
+```
+- Parameters:
+  - required: computer
+  - optional: none (uses stored credentials if available)
+- Responses:
 
-- Body JSON:
-  - required: `computer`
-- Response 200: `{ status: "disconnected" }`
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "reconnected", "host": "...", "used_stored_creds": true }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
 
-GET `/api/smb/sessions`
+</details>
+
+<details>
+<summary><strong>POST</strong> <code>/api/smb/disconnect</code> - Disconnect SMB</summary>
+
+- Request:
+```json
+{ "computer": "host.example.com" }
+```
+- Parameters:
+  - required: computer
+  - optional: none
+- Responses:
+
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "disconnected" }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
+
+</details>
+
+<details>
+<summary><strong>GET</strong> <code>/api/smb/sessions</code> - SMB sessions</summary>
 
 - Description: Lists tracked SMB session stats.
-- Response 200: `{ sessions: { <host>: { connected, last_used, use_count, age, last_check } } }`
+- Responses:
 
----
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "sessions": { "host": { "connected": true, "last_used": "...", "use_count": 1, "age": 0, "last_check": "..." } } }` |
+| 500 | `{ "error": "..." }` |
 
-## SMB Shares and Files
+</details>
 
-POST `/api/smb/shares`
+<details>
+<summary><strong>POST</strong> <code>/api/smb/shares</code> - List shares</summary>
 
-- Body JSON:
-  - required: `computer`
-- Response 200: `[{ attributes: { Name, Remark, Address } }, ...]`
+- Request:
+```json
+{ "computer": "host.example.com" }
+```
+- Parameters:
+  - required: computer
+  - optional: none
+- Responses:
 
-POST `/api/smb/add-share`
+| Code | Response body |
+| --- | --- |
+| 200 | Array of shares: `[{ attributes: { Name, Remark, Address } }, ...]` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
 
-- Body JSON:
-  - required: `computer`, `share_name`, `share_path`
-- Response 200: `{ status: "success", message }`
+</details>
 
-POST `/api/smb/delete-share`
+<details>
+<summary><strong>POST</strong> <code>/api/smb/add-share</code> - Create share</summary>
 
-- Body JSON:
-  - required: `computer`, `share`
-- Response 200: `{ status: "success", message }`
+- Request:
+```json
+{ "computer": "host.example.com", "share_name": "Docs", "share_path": "C:\\Shares\\Docs" }
+```
+- Parameters:
+  - required: computer, share_name, share_path
+  - optional: none
+- Responses:
 
-POST `/api/smb/ls`
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "success", "message": "..." }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
 
-- Body JSON:
-  - required: `computer`, `share`
-  - optional: `path` (default "")
-- Response 200: `[{ name, size, is_directory, created, modified, accessed }]`
+</details>
 
-POST `/api/smb/mv`
+<details>
+<summary><strong>POST</strong> <code>/api/smb/delete-share</code> - Delete share</summary>
 
-- Body JSON:
-  - required: `computer`, `share`, `source`, `destination`
-- Response 200: `{ message: "File moved successfully" }`
+- Request:
+```json
+{ "computer": "host.example.com", "share": "Docs" }
+```
+- Parameters:
+  - required: computer, share
+  - optional: none
+- Responses:
 
-POST `/api/smb/get`
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "success", "message": "..." }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
 
-- Body JSON:
-  - required: `computer`, `share`, `path`
-- Response 200: Binary content with `Content-Disposition`.
+</details>
 
-POST `/api/smb/put`
+<details>
+<summary><strong>POST</strong> <code>/api/smb/ls</code> - List path</summary>
+
+- Request:
+```json
+{ "computer": "host.example.com", "share": "Docs", "path": "Folder" }
+```
+- Parameters:
+  - required: computer, share
+  - optional:
+    - path (default: "")
+- Responses:
+
+| Code | Response body |
+| --- | --- |
+| 200 | Array of entries: `[{ name, size, is_directory, created, modified, accessed }]` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
+
+</details>
+
+<details>
+<summary><strong>POST</strong> <code>/api/smb/mv</code> - Move file</summary>
+
+- Request:
+```json
+{ "computer": "host.example.com", "share": "Docs", "source": "a.txt", "destination": "b.txt" }
+```
+- Parameters:
+  - required: computer, share, source, destination
+  - optional: none
+- Responses:
+
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "message": "File moved successfully" }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
+
+</details>
+
+<details>
+<summary><strong>POST</strong> <code>/api/smb/get</code> - Download file</summary>
+
+- Request:
+```json
+{ "computer": "host.example.com", "share": "Docs", "path": "a.txt" }
+```
+- Parameters:
+  - required: computer, share, path
+  - optional: none
+- Responses:
+
+| Code | Response body |
+| --- | --- |
+| 200 | application/octet-stream with `Content-Disposition` header |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
+
+</details>
+
+<details>
+<summary><strong>POST</strong> <code>/api/smb/put</code> - Upload file</summary>
 
 - Content-Type: `multipart/form-data`
 - Fields:
   - required: `file`, `computer`, `share`
-  - optional: `path` (destination directory within share; default root)
-- Response 200: `{ message: "File uploaded successfully" }`
+  - optional: `path` (destination directory; default root)
+- Responses:
 
-POST `/api/smb/cat`
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "message": "File uploaded successfully" }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
 
-- Body JSON:
-  - required: `computer`, `share`, `path`
-- Response 200: Raw file content.
+</details>
 
-POST `/api/smb/rm`
+<details>
+<summary><strong>POST</strong> <code>/api/smb/cat</code> - Read file content</summary>
 
-- Body JSON:
-  - required: `computer`, `share`, `path`
-- Response 200: `{ message: "File deleted successfully" }`
+- Request:
+```json
+{ "computer": "host.example.com", "share": "Docs", "path": "a.txt" }
+```
+- Parameters:
+  - required: computer, share, path
+  - optional: none
+- Responses:
 
-POST `/api/smb/mkdir`
+| Code | Response body |
+| --- | --- |
+| 200 | Raw file content |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
 
-- Body JSON:
-  - required: `computer`, `share`, `path`
-- Response 200: `{ message: "Directory created successfully" }`
+</details>
 
-POST `/api/smb/rmdir`
+<details>
+<summary><strong>POST</strong> <code>/api/smb/rm</code> - Delete file</summary>
 
-- Body JSON:
-  - required: `computer`, `share`, `path`
-- Response 200: `{ message: "Directory deleted successfully" }`
+- Request:
+```json
+{ "computer": "host.example.com", "share": "Docs", "path": "a.txt" }
+```
+- Parameters:
+  - required: computer, share, path
+  - optional: none
+- Responses:
 
-POST `/api/smb/properties`
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "message": "File deleted successfully" }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
 
-- Body JSON:
-  - required: `computer`, `share`
-  - optional: `path` (when omitted, returns share info)
-- Response 200: Share info when `path` is empty, else file info. Owner and group are SID-resolved; DACL entries include trustee names where possible.
+</details>
 
----
+<details>
+<summary><strong>POST</strong> <code>/api/smb/mkdir</code> - Create directory</summary>
 
-## SMB ACL Management
+- Request:
+```json
+{ "computer": "host.example.com", "share": "Docs", "path": "NewFolder" }
+```
+- Parameters:
+  - required: computer, share, path
+  - optional: none
+- Responses:
 
-POST `/api/smb/set-security`
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "message": "Directory created successfully" }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
 
-- Body JSON:
-  - required: `computer`, `share`, `path`, `username`
-  - optional: `mask` (default `fullcontrol`), `ace_type` (default `allow`)
-- `mask`: one of `fullcontrol|modify|readandexecute|readandwrite|read|write`
-- `ace_type`: `allow` or `deny`
-- Response 200: `{ status: "success", message }`
+</details>
 
-POST `/api/smb/remove-security`
+<details>
+<summary><strong>POST</strong> <code>/api/smb/rmdir</code> - Remove directory</summary>
 
-- Body JSON:
-  - required: `computer`, `share`, `path`, `username`
-  - optional: `mask`, `ace_type`
-- Response 200/404/500 with `{ message|error }`
+- Request:
+```json
+{ "computer": "host.example.com", "share": "Docs", "path": "OldFolder" }
+```
+- Parameters:
+  - required: computer, share, path
+  - optional: none
+- Responses:
 
-POST `/api/smb/set-share-security`
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "message": "Directory deleted successfully" }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
 
-- Body JSON:
-  - required: `computer`, `share`, `username`
-  - optional: `mask` (default `fullcontrol`), `ace_type` (default `allow`)
-- Response 200: `{ status: "success", message }`
+</details>
 
-POST `/api/smb/remove-share-security`
+<details>
+<summary><strong>POST</strong> <code>/api/smb/properties</code> - File/Share properties</summary>
 
-- Body JSON:
-  - required: `computer`, `share`, `username`
-  - optional: `mask`, `ace_type`
-- Response 200/404/500 with `{ message|error }`
+- Request:
+```json
+{ "computer": "host.example.com", "share": "Docs", "path": "a.txt" }
+```
+- Parameters:
+  - required: computer, share
+  - optional:
+    - path (default: none; when omitted, returns share info)
+- Responses:
 
----
+| Code | Response body |
+| --- | --- |
+| 200 | Share info when `path` is empty, else file info (owner/group resolved; DACL includes trustee names) |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
 
-## SMB Search
+</details>
 
-POST `/api/smb/search`
+<details>
+<summary><strong>POST</strong> <code>/api/smb/set-security</code> - Set file ACL</summary>
 
-- Body JSON:
-  - required: `computer`, `share`
-  - optional: `query`, `depth` (default 3), `start_path` (default ""), `use_regex` (default false), `content_search` (default false), `case_sensitive` (default false), `cred_hunt` (default false), `item_type` (`all|files|directories`, default `all`), `max_file_size` (default 5MB), `file_extensions` (when `content_search`)
-- Response 200 JSON: `{ items, total, search_info: { ... } }`
+- Request:
+```json
+{ "computer": "host.example.com", "share": "Docs", "path": "a.txt", "username": "DOMAIN/user", "mask": "fullcontrol", "ace_type": "allow" }
+```
+- Parameters:
+  - required: computer, share, path, username
+  - optional:
+    - mask (default: "fullcontrol")
+    - ace_type (default: "allow")
+- Responses:
 
-GET `/api/smb/search-stream`
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "success", "message": "..." }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
 
-- Description: Server-Sent Events progressive search. Same semantics as `/api/smb/search` but via query string.
+</details>
+
+<details>
+<summary><strong>POST</strong> <code>/api/smb/remove-security</code> - Remove file ACL</summary>
+
+- Request:
+```json
+{ "computer": "host.example.com", "share": "Docs", "path": "a.txt", "username": "DOMAIN/user", "mask": "fullcontrol", "ace_type": "allow" }
+```
+- Parameters:
+  - required: computer, share, path, username
+  - optional:
+    - mask (default: null)
+    - ace_type (default: null)
+- Responses:
+
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "success", "message": "ACE removed successfully" }` |
+| 404 | `{ "error": "No matching ACEs found to remove" }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
+
+</details>
+
+<details>
+<summary><strong>POST</strong> <code>/api/smb/set-share-security</code> - Set share ACL</summary>
+
+- Request:
+```json
+{ "computer": "host.example.com", "share": "Docs", "username": "DOMAIN/user", "mask": "read", "ace_type": "deny" }
+```
+- Parameters:
+  - required: computer, share, username
+  - optional:
+    - mask (default: "fullcontrol")
+    - ace_type (default: "allow")
+- Responses:
+
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "success", "message": "..." }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
+
+</details>
+
+<details>
+<summary><strong>POST</strong> <code>/api/smb/remove-share-security</code> - Remove share ACL</summary>
+
+- Request:
+```json
+{ "computer": "host.example.com", "share": "Docs", "username": "DOMAIN/user", "mask": "read", "ace_type": "allow" }
+```
+- Parameters:
+  - required: computer, share, username
+  - optional:
+    - mask (default: null)
+    - ace_type (default: null)
+- Responses:
+
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "success", "message": "Share security removed successfully" }` |
+| 404 | `{ "error": "No matching ACEs found to remove" }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
+
+</details>
+
+<details>
+<summary><strong>POST</strong> <code>/api/smb/search</code> - Search SMB</summary>
+
+- Request:
+```json
+{
+  "computer": "host.example.com",
+  "share": "Docs",
+  "query": "*.txt",
+  "depth": 3,
+  "start_path": "",
+  "use_regex": false,
+  "content_search": false,
+  "case_sensitive": false,
+  "cred_hunt": false,
+  "item_type": "all",
+  "max_file_size": 5242880,
+  "file_extensions": [".txt", ".cfg"]
+}
+```
+- Parameters:
+  - required: computer, share
+  - optional:
+    - query (default: required unless cred_hunt=true)
+    - depth (default: 3)
+    - start_path (default: "")
+    - use_regex (default: false)
+    - content_search (default: false)
+    - case_sensitive (default: false)
+    - cred_hunt (default: false)
+    - item_type (default: "all")
+    - max_file_size (default: 5242880)
+    - file_extensions (default: common text/config extensions)
+- Responses:
+
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "items": [ ... ], "total": 0, "search_info": { ... } }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
+
+</details>
+
+<details>
+<summary><strong>GET</strong> <code>/api/smb/search-stream</code> - Streaming search (SSE)</summary>
+
 - Query:
   - required: `computer`, `share`
   - optional: same as POST `/api/smb/search`
-> [!note]
-> `query` is required unless `cred_hunt=true`.
 - Headers: `Content-Type: text/event-stream`
 - Events:
   - `data: { "type": "found", "item": { ... } }`
   - `data: { "type": "done", "total": N }`
 
----
+- Responses:
 
-## Impersonation
+| Code | Response body |
+| --- | --- |
+| 200 | `text/event-stream` with events as specified above |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
 
-POST `/api/login_as`
+> [!note]
+> `query` is required unless `cred_hunt=true`.
 
-- Body JSON:
-  - required: `username`
-  - optional: `password`, `domain`, `lmhash`, `nthash`, `auth_aes_key`
-- Response 200 on success: `{ status: "success", message, connection_info }`
-- Response 401 on failure: `{ status: "failure", error }`
+</details>
 
----
+<details>
+<summary><strong>POST</strong> <code>/api/login_as</code> - Login as a diffent user from current context</summary>
 
-## Computer Control
+- Request:
+```json
+{
+  "username": "user",
+  "password": "pass",
+  "domain": "DOMAIN",
+  "lmhash": null,
+  "nthash": null,
+  "auth_aes_key": null
+}
+```
+- Parameters:
+  - required: username
+  - optional:
+    - password (default: null)
+    - domain (default: null)
+    - lmhash (default: null)
+    - nthash (default: null)
+    - auth_aes_key (default: null)
+- Responses:
 
-POST `/api/computer/restart`
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "success", "message": "...", "connection_info": { ... } }` |
+| 401 | `{ "status": "failure", "error": "..." }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
 
-- Body JSON:
-  - required: `computer`
-  - optional: `username`, `password`, `domain`, `lmhash`, `nthash`
-  - constraint: if `username` is provided, one of `password|lmhash|nthash` is required
+</details>
+
+<details>
+<summary><strong>POST</strong> <code>/api/computer/restart</code> - Restart computer</summary>
+
+- Request:
+```json
+{
+  "computer": "host.example.com",
+  "username": null,
+  "password": null,
+  "domain": null,
+  "lmhash": null,
+  "nthash": null
+}
+```
+- Parameters:
+  - required: computer
+  - optional:
+    - username (default: null)
+    - password (default: null)
+    - domain (default: null)
+    - lmhash (default: null)
+    - nthash (default: null)
+- Responses:
+
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "OK", "message": "..." }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
+
 > [!note]
 > FQDN is required when using Kerberos. Returns success if the reboot signal is sent; does not await completion.
-- Response 200: `{ status: "OK", message }`
 
-POST `/api/computer/shutdown`
+</details>
 
-- Body JSON:
-  - required: `computer`
-  - optional: `username`, `password`, `domain`, `lmhash`, `nthash`
-  - constraint: if `username` is provided, one of `password|lmhash|nthash` is required
+<details>
+<summary><strong>POST</strong> <code>/api/computer/shutdown</code> - Shutdown computer</summary>
+
+- Request:
+```json
+{
+  "computer": "host.example.com",
+  "username": null,
+  "password": null,
+  "domain": null,
+  "lmhash": null,
+  "nthash": null
+}
+```
+- Parameters:
+  - required: computer
+  - optional:
+    - username (default: null)
+    - password (default: null)
+    - domain (default: null)
+    - lmhash (default: null)
+    - nthash (default: null)
+- Responses:
+
+| Code | Response body |
+| --- | --- |
+| 200 | `{ "status": "OK", "message": "..." }` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
+
 > [!note]
 > Sends shutdown signal; does not await power-off completion.
-- Response 200: `{ status: "OK", message }`
 
-POST `/api/computer/tasklist`
+</details>
 
-- Body JSON:
-  - required: `computer`
-  - optional: `username`, `password`, `domain`, `lmhash`, `nthash`, `pid`, `name`
-  - constraint: if `username` is provided, one of `password|lmhash|nthash` is required
+<details>
+<summary><strong>POST</strong> <code>/api/computer/tasklist</code> - Process list</summary>
+
+- Request:
+```json
+{
+  "computer": "host.example.com",
+  "username": null,
+  "password": null,
+  "domain": null,
+  "lmhash": null,
+  "nthash": null,
+  "pid": null,
+  "name": null
+}
+```
+- Parameters:
+  - required: computer
+  - optional:
+    - username (default: null)
+    - password (default: null)
+    - domain (default: null)
+    - lmhash (default: null)
+    - nthash (default: null)
+    - pid (default: null)
+    - name (default: null)
+- Responses:
+
+| Code | Response body |
+| --- | --- |
+| 200 | Array of objects: `[{ attributes: { ImageName, PID, SessionID, SessionName, State, SessionUser, SID, MemUsage } }, ... ]` |
+| 400 | `{ "error": "..." }` |
+| 500 | `{ "error": "..." }` |
+
 > [!note]
 > Filters by `pid` or case-insensitive substring match on `name` when provided.
-- Response 200: `[{ attributes: { ImageName, PID, SessionID, SessionName, State, SessionUser, SID, MemUsage } }, ... ]`
 
----
+</details>
 
-## Error Handling
+<details>
+<summary>Error Handling</summary>
 
-- On errors, endpoints return an error JSON: `{ "error": "<message>" }` with an appropriate 4xx/5xx status.
+- On errors, endpoints return `{ "error": "<message>" }` with appropriate 4xx/5xx.
 - Some endpoints return `status: "KO"` on operational failures with 400.
+
+</details>
 
 
