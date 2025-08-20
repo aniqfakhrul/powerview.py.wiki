@@ -13,37 +13,37 @@
 
 ### Examples
 
-- `--use-ldap`(Port 389)
+- LDAP `--use-ldap`(Port 389)
 
 ```c
 powerview domain.local/user:'Password123!'@10.10.10.10 --use-ldap
 ```
 
-- `--use-ldaps` (Port 636)
+- LDAPS `--use-ldaps` (Port 636)
 
 ```c
 powerview domain.local/user:'Password123!'@10.10.10.10 --use-ldaps
 ```
 
-- `--use-gc` (Port 3268)
+- Global Catalogue `--use-gc` (Port 3268)
 
 ```c
 powerview domain.local/user:'Password123!'@10.10.10.10 --use-gc
 ```
 
-- `--use-gc-ldaps` (Port 3269)
+- *Secure* Global Catalogue`--use-gc-ldaps` (Port 3269)
 
 ```c
 powerview domain.local/user:'Password123!'@10.10.10.10 --use-gc-ldaps
 ```
 
-- `-H` (Pass the hash)
+- Pass the Hash `-H`
 
 ```c
 powerview domain.local/user@10.10.10.10 -H "b38ff50264b74508085d82c69794a4d8" 
 ```
 
-- `--aes-key` 
+- AES Key `--aes-key` (kerberos)
 
 ```c
 # aes128-cts-hmac-sha1-96
@@ -54,10 +54,11 @@ powerview domain.local/user@10.10.10.10 --aes-key "22bb483611e18c5f350ae00463de6
 ```
 
 - `-k @ --kerberos` (Kerberos @ Pass the ccache)
-
+> [!note]
+> Kerberos authentication required full fqdn (i.e. DC01.example.com). So you might need to modify your `/etc/hosts` file and use `--use-system-nameserver` to disable hostname resolution from the domain controller (by default)
 ```c
 # Steps to get .ccache
-impacket-getTGT -dc-ip 10.10.10.10 -hashes ":b38ff50264b74508085d82c69794a4d8" domain.local/user
+getTGT.py -dc-ip 10.10.10.10 -hashes ":b38ff50264b74508085d82c69794a4d8" domain.local/user
 export KRB5CCNAME=user.ccache
 
 # Commands (With .ccache)
@@ -67,13 +68,13 @@ powerview domain.local/user@10.10.10.10 -k --no-pass
 powerview domain.local/user:'Password123!'@10.10.10.10 -k
 ```
 
-- `--pfx` 
+- Schannel `--pfx` 
 
 ```c
 powerview 10.10.10.10 --pfx administrator.pfx
 ```
 
-- `--use-adws`(Port 9389)
+- ADWS `--use-adws`(Port 9389)
 
 ```c
 powerview domain.local/user:'Password123!'@10.10.10.10 --use-adws
