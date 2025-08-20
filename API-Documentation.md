@@ -1,5 +1,3 @@
-# Powerview Web API
-
 This document describes all HTTP APIs supported by powerview.
 
 Most endpoints accept and return JSON unless otherwise specified. When Basic Auth is configured at launch, all routes require it.
