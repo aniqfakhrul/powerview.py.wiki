@@ -17,3 +17,7 @@ You can secure access to the web interface with Basic Authentication by providin
 ```
 powerview range.net/lowpriv:Password123@192.168.86.192 --web --web-auth user:password1234
 ```
+
+> [!note]
+> - Format: `username:password`
+> - Anyone accessing the web UI will need to authenticate with these credentials.
