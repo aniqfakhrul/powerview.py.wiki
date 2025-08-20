@@ -128,21 +128,21 @@
 </details>
 
 <details>
-  <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation">API Documentation</a></summary>
+  <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation">API Documentation</a></summary>
   <ul>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation#health">Health</a></li>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation#server-and-schema-info">Server & Schema Info</a></li>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation#settings">Settings</a></li>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation#connection-and-domain-info">Connection & Domain Info</a></li>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation#generic-operation-wrappers">Generic Operation Wrappers</a></li>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation#command-execution">Command Execution</a></li>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation#constants">Constants</a></li>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation#logs-and-history">Logs & History</a></li>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation#ldap-session-control">LDAP Session Control</a></li>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation#smb-connection-and-sessions">SMB: Connection & Sessions</a></li>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation#smb-shares-and-files">SMB: Shares & Files</a></li>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation#smb-acl-management">SMB: ACL Management</a></li>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation#smb-search">SMB: Search</a></li>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI/API-Documentation#computer-control">Computer Control</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#health">Health</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#server-and-schema-info">Server & Schema Info</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#settings">Settings</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#connection-and-domain-info">Connection & Domain Info</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#generic-operation-wrappers">Generic Operation Wrappers</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#command-execution">Command Execution</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#constants">Constants</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#logs-and-history">Logs & History</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#ldap-session-control">LDAP Session Control</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#smb-connection-and-sessions">SMB: Connection & Sessions</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#smb-shares-and-files">SMB: Shares & Files</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#smb-acl-management">SMB: ACL Management</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#smb-search">SMB: Search</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#computer-control">Computer Control</a></li>
   </ul>  
 </details>
