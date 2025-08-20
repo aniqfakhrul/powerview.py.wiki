@@ -120,7 +120,12 @@
 
 # 🔌 Web UI
 
-- [Usage](https://github.com/aniqfakhrul/powerview.py/wiki/Web-UI/Usage)
+<details>
+  <summary>Usage</summary>
+  <ul>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI#connect">Connect</a></li>
+  </ul>  
+</details>
 
 <details>
   <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation">API Documentation</a></summary>
