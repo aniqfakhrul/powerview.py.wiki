@@ -123,7 +123,7 @@
 <details>
   <summary>Usage</summary>
   <ul>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI#connect">Connect</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI#connect">Start</a></li>
   </ul>  
 </details>
 
