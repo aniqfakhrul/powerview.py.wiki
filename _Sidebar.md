@@ -16,7 +16,7 @@
 # ⭐️ Available Modules
 
 <details>
-  <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions">Domain LDAP</a></summary>
+  <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/Domain-LDAP-Functions">LDAP Operations</a></summary>
 
 <ul>
 <li><a href="">Get-DomainUser</a></li>
@@ -71,6 +71,8 @@
 <li><a href="">Get-NetSession</a></li>
 <li><a href="">Get-NetShare</a></li>
 <li><a href="">Get-NetLoggedOn</a></li>
+<li><a href="">Get-NetRegLoggedOn</a></li>
+<li><a href="">Get-NetTerminalSession</a></li>
 </ul>  
 </details>
 
@@ -108,6 +110,7 @@
 <li><a href="">ConvertFrom-SID</a></li>
 <li><a href="">ConvertFrom-UACValue</a></li>
 <li><a href="">Get-NamedPipes</a></li>
+<li><a href="">Invoke-ASREPRoast</a></li>
 <li><a href="">Invoke-Kerberoast</a></li>
 <li><a href="">Unlock-ADAccount</a></li>
 <li><a href="">Find-LocalAdminAccess</a></li>
@@ -115,7 +118,7 @@
 </details>
 
 
-# 🔌 Web API
+# 🔌 Web
 
   - [API Documentation](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API)
   - [Health](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#health)
