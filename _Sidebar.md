@@ -118,7 +118,7 @@
 </details>
 
 
-# 🔌 Web
+# 🔌 Web UI
 
   - [API Documentation](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API)
   - [Health](https://github.com/aniqfakhrul/powerview.py/wiki/Web-API#health)
