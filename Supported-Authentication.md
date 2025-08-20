@@ -11,6 +11,22 @@
 | `ADWS`                      |    `--use-adws`         |        `9389`       |           ✔️              |
 | `XXXX`                      |    `XXXX`         |        `XXXX`       |           ❌          |
 
+> [!important]
+> **Connection Behavior in PowerView**
+>
+> By default, if no specific flags are provided, PowerView automatically attempts to connect using the following order of preference:
+>
+> 1. **LDAPS (Secure LDAP)**
+>    - If LDAPS is available, PowerView connects over LDAPS.  
+>    - If LDAPS requires **channel binding**, it will attempt to use channel binding before failing.  
+>
+> 2. **LDAP (Unencrypted LDAP)**
+>    - If LDAPS is not available, PowerView falls back to standard LDAP.  
+>    - If the LDAP server requires **signing**, PowerView will upgrade the connection using **sign & seal** mechanisms.  
+>
+> 3. **Global Catalog (GC)**
+>    - If neither LDAPS nor LDAP are available, PowerView makes a final attempt to connect through the **Global Catalog** service.
+
 ### Examples
 
 - LDAP `--use-ldap`(Port 389)
