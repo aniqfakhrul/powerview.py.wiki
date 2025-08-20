@@ -110,7 +110,7 @@ Most endpoints accept and return JSON unless otherwise specified. When Basic Aut
 
 | Code | Response body |
 | --- | --- |
-| 200 | `{ "domain": "...", "root_dn": "...", "dc_dnshostname": "...", "flatName": "..." }` |
+| 200 | `{"dc_dnshostname":"DC01.example.lab","domain":"example.lab","flatName":"EXAMPLE","root_dn":"DC=example,DC=local"}` |
 
 </details>
 
@@ -198,7 +198,7 @@ Most endpoints accept and return JSON unless otherwise specified. When Basic Aut
 <details>
 <summary><strong>GET</strong> <code>/api/clear-cache</code> - Clear caches</summary>
 
-- Description: Clears internal caches.
+- Description: Clears powerview query results caches.
 - Responses:
 
 | Code | Response body |
@@ -309,7 +309,7 @@ Most endpoints accept and return JSON unless otherwise specified. When Basic Aut
 
 | Code | Response body |
 | --- | --- |
-| 200 | `{ "status": "reconnected", "host": "...", "used_stored_creds": true }` |
+| 200 | `{ "status": "reconnected", "host": "10.10.10.10", "used_stored_creds": true }` |
 | 400 | `{ "error": "..." }` |
 | 500 | `{ "error": "..." }` |
 
@@ -320,7 +320,7 @@ Most endpoints accept and return JSON unless otherwise specified. When Basic Aut
 
 - Request:
 ```json
-{ "computer": "host.example.com" }
+{ "computer": "DC01.example.com" }
 ```
 - Parameters:
   - required: computer
