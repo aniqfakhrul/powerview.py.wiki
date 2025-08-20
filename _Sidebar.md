@@ -125,7 +125,6 @@
 <details>
   <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation">API Documentation</a></summary>
   <ul>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation">API Documentation</a></li>
     <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#health">Health</a></li>
     <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#server-and-schema-info">Server & Schema Info</a></li>
     <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#settings">Settings</a></li>
