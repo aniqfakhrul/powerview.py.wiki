@@ -147,3 +147,13 @@
     <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/API-Documentation#computer-control">Computer Control</a></li>
   </ul>  
 </details>
+
+# 💖 Sponsor
+
+<details>
+  <summary>Support the Project</summary>
+  <ul>
+    <li><a href="https://github.com/sponsors/aniqfakhrul">GitHub Sponsors</a></li>
+    <li><a href="https://buymeacoffee.com/aniqfakhrul">Buy Me a Coffee</a></li>
+  </ul>
+</details>
