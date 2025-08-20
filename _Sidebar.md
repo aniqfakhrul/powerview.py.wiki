@@ -118,10 +118,10 @@
 </details>
 
 
-# 🔌 WebUI
+# 🔌 Web UI
 
 <details>
-  <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI">WebUI</a></summary>
+  <summary><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI">Usage</a></summary>
   <ul>
     <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI#starting-the-web-interface">Start Web Interface</a></li>
     <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI#enabling-basic-authentication">Enable Basic Authentication</a></li>
