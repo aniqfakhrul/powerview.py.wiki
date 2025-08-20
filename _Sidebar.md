@@ -150,10 +150,5 @@
 
 # 💖 Sponsor
 
-<details>
-  <summary>Support the Project</summary>
-  <ul>
-    <li><a href="https://github.com/sponsors/aniqfakhrul">GitHub Sponsors</a></li>
-    <li><a href="https://buymeacoffee.com/aniqfakhrul">Buy Me a Coffee</a></li>
-  </ul>
-</details>
+- <a href="https://github.com/sponsors/aniqfakhrul">GitHub Sponsors</a>
+- <a href="https://buymeacoffee.com/aniqfakhrul">Buy Me a Coffee</a>
