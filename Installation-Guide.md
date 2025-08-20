@@ -1,5 +1,3 @@
-## Installation
-Since powerview.py now supports Channel Binding and Seal and Sign, [gssapi](https://github.com/sigmaris/python-gssapi) is part of the dependencies which requires `libkrb5-dev` package from apt.
 * Pypi
 ```bash
 sudo apt install libkrb5-dev
@@ -34,5 +32,5 @@ sudo apt install libkrb5-dev
 ./install.sh
 ```
 > [!important]
-> In case the installation throws error regarding `gssapi` library. You might need to install `libkrb5-dev` (Debian/Ubuntu) or `krb5-devel` (CentOS)
+> In case the installation throws error related to `gssapi` library. You might need to install `libkrb5-dev` (Debian/Ubuntu) or `krb5-devel` (CentOS)
 > `sudo apt install libkrb5-dev`
