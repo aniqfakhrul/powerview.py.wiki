@@ -17,11 +17,6 @@ pipx install "git+https://github.com/aniqfakhrul/powerview.py"
 uv tool install git+https://github.com/aniqfakhrul/powerview.py
 ```
 
-* curl
-```
-curl -L powerview.sh | sh
-```
-
 * nix
 > [!note]
 >    1. You can enable flakes and nix-command permanently by adding the following line  `experimental-features = nix-command flakes` to `/etc/nix/nix.conf`.
