@@ -123,7 +123,8 @@
 <details>
   <summary>Usage</summary>
   <ul>
-    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI#connect">Start</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI#starting-the-web-interface">Start Web Interface</a></li>
+    <li><a href="https://github.com/aniqfakhrul/powerview.py/wiki/WebUI#enabling-basic-authentication">Enable Basic Authentication</a></li>
   </ul>  
 </details>
 
