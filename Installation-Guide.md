@@ -1,3 +1,10 @@
+## Installation
+
+* UV (Recommended)
+```bash
+uv tool install git+https://github.com/aniqfakhrul/powerview.py
+```
+
 * Pypi
 ```bash
 sudo apt install libkrb5-dev
@@ -8,11 +15,6 @@ pip3 install powerview
 ```bash
 sudo apt install libkrb5-dev
 pipx install "git+https://github.com/aniqfakhrul/powerview.py"
-```
-
-* UV (Recommended)
-```bash
-uv tool install git+https://github.com/aniqfakhrul/powerview.py
 ```
 
 * nix
@@ -31,6 +33,18 @@ cd powerview.py
 sudo apt install libkrb5-dev
 ./install.sh
 ```
+
 > [!important]
 > In case the installation throws error related to `gssapi` library. You might need to install `libkrb5-dev` (Debian/Ubuntu) or `krb5-devel` (CentOS)
 > `sudo apt install libkrb5-dev`
+
+## Optional Extras
+
+* MCP Server (for AI assistant integration)
+```bash
+pip3 install powerview[mcp]
+# or from source
+pip3 install .[mcp]
+```
+
+* Web Interface dependencies are bundled in the base installation.
