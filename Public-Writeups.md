@@ -28,7 +28,11 @@
 
 ### 🎯 Puppy 
 
-- 📄 [benkyousec's Puppy Writeup](https://benkyousec.github.io/posts/htb-puppy/)
+- 📄 [benkyousec's Puppy Writeup](https://benkyousec.github.io/posts/htb-puppy)
+
+### Escape
+
+- 📄 [Jabaribrown's Escape Writeup](https://infosecwriteups.com/the-danger-of-over-permissive-file-shares-bea10fab5190)
 ---
 
 ## 🛠️ CVE or Exploits
