@@ -9,6 +9,7 @@
 - [🧪 HackTheBox Machines](#hackthebox-machines)
 - [🛠️ CVE or Exploits](#️cve-or-exploits)
 - [🚩 CTF Machines](#ctf-machines)
+- [📚 Research or Useful Articles]
 
 ---
 
@@ -49,3 +50,7 @@
 ### 🏳️ HTB Business CTF 2024 - Bulwark
 
 - 📄 [HTB Business CTF 2024 - Bulwark](https://gmo-cybersecurity.com/blog/htb-ctf-2024-bulwark-writeup/)
+
+## 📚 Research or Useful Articles
+
+- [AI-driven AD enumeration](https://jasveermaan.com/index.php/2025/11/29/ai-driven-ad-enumeration/)
