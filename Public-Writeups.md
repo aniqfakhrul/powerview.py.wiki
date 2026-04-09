@@ -23,7 +23,8 @@
 - 📄 [arz101's Rebound Writeup](https://arz101.medium.com/hackthebox-rebound-8d45b49f3080)
 - 📄 [arth0s's Rebound Writeup](https://arth0s.medium.com/hackthebox-rebound-write-up-insane-ab8eb3679bff)
 - 📄 [0xdf's Rebound Writeup](https://0xdf.gitlab.io/2024/03/30/htb-rebound.html)
-- 📄 [fdlucifer's Rebound Writeup](https://fdlucifer.github.io/2024/04/01/rebound/)
+- 📄 [fdlucifer's Rebound Writeup](https://fdlucifer.github.io/2024/04/01/rebound
+- 📄 [chromos2me's Rebound](https://chromos2me.github.io/2025/03/02/HTB-Rebound/)
 
 ### 🎯 Puppy 
 
