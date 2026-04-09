@@ -32,7 +32,7 @@
 
 ### Escape
 
-- 📄 [Jabaribrown's Escape Writeup](https://infosecwriteups.com/the-danger-of-over-permissive-file-shares-bea10fab5190)e
+- 📄 [Jabaribrown's Escape Writeup](https://infosecwriteups.com/the-danger-of-over-permissive-file-shares-bea10fab5190)
 
 ### Monteverde
 - 📄 [jabaribrown62f's Monteverde Writeup](https://medium.com/@jabaribrown62/ad-got-cooked-from-smb-enum-to-azure-ad-connect-abuse-f6554d2bcafe)
