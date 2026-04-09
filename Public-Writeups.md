@@ -25,6 +25,9 @@
 - 📄 [0xdf's Rebound Writeup](https://0xdf.gitlab.io/2024/03/30/htb-rebound.html)
 - 📄 [fdlucifer's Rebound Writeup](https://fdlucifer.github.io/2024/04/01/rebound/)
 
+### 🎯 Puppy 
+
+- 📄 [benkyousec's Puppy Writeup](https://benkyousec.github.io/posts/htb-puppy/)
 ---
 
 ## 🛠️ CVE or Exploits
