@@ -1,15 +1,15 @@
 |       Authentication        |        Flags          |         Port         |         Supported         |
 | :-------------------------: | :---------------------: | :----------------: | :-----------------------: |
 | `LDAP`                      |    `--use-ldap`         |        `389`       |           ✔️              |
-| `LDAP`                      |    `--use-ldaps`         |        `636`       |           ✔️              |
-| `LDAP GC`                      |    `--use-gc`         |        `3268`       |           ✔️              |
-| `LDAPS GC`                      |    `--use-gc-ldaps`         |        `3269`       |           ✔️              |
-| `Pass The Hash`                      |    `-H`         |        `XXXX`       |           ✔️              |
-| `AES`                      |    `--aes-key`         |        `XXXX`       |           ✔️              |
-| `Kerberos`                      |    `--kerberos`, `-k`         |        `XXXX`       |           ✔️              |
-| `PFX`                      |    `--pfx`         |        `XXXX`       |           ✔️              |
-| `ADWS`                      |    `--use-adws`         |        `9389`       |           ✔️              |
-| `XXXX`                      |    `XXXX`         |        `XXXX`       |           ❌          |
+| `LDAPS`                     |    `--use-ldaps`        |        `636`       |           ✔️              |
+| `LDAP GC`                   |    `--use-gc`           |        `3268`      |           ✔️              |
+| `LDAPS GC`                  |    `--use-gc-ldaps`     |        `3269`      |           ✔️              |
+| `ADWS`                      |    `--use-adws`         |        `9389`      |           ✔️              |
+| `Pass The Hash`             |    `-H`                 |   Selected protocol |           ✔️              |
+| `AES`                       |    `--aes-key`          |   Selected protocol |           ✔️              |
+| `Kerberos`                  |    `--kerberos`, `-k`   |   Selected protocol |           ✔️              |
+| `SIMPLE`                    |    `--use-simple-auth`  |   Selected protocol (not ADWS) |           ✔️              |
+| `PFX`                       |    `--pfx`              |   Selected protocol (not ADWS) |           ✔️              |
 
 > [!important]
 > **Connection Behavior in PowerView**
