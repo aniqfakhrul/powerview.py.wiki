@@ -14,18 +14,9 @@
 > [!important]
 > **Connection Behavior in PowerView**
 >
-> By default, if no specific flags are provided, PowerView automatically attempts to connect using the following order of preference:
->
-> 1. **LDAPS (Secure LDAP)**
->    - If LDAPS is available, PowerView connects over LDAPS.  
->    - If LDAPS requires **channel binding**, it will attempt to use channel binding before failing.  
->
-> 2. **LDAP (Unencrypted LDAP)**
->    - If LDAPS is not available, PowerView falls back to standard LDAP.  
->    - If the LDAP server requires **signing**, PowerView will upgrade the connection using **sign & seal** mechanisms.  
->
-> 3. **Global Catalog (GC)**
->    - If neither LDAPS nor LDAP are available, PowerView makes a final attempt to connect through the **Global Catalog** service.
+> - With no protocol flag, PowerView connects over **LDAPS**. If the TLS handshake fails, it retries with legacy TLS 1.0 and then falls back to **LDAP** (GC-SSL falls back to GC the same way). There is no fallback to the Global Catalog.
+> - **Channel binding** (LDAPS/GC-SSL) and **sign and seal** (LDAP/GC) are enabled by default for NTLM and Kerberos. Use `--no-channel-binding` or `--no-sign-and-seal` to opt out.
+> - See [Connection Flow](#connection-flow) for the full flow per protocol and authentication method.
 
 ### Connection Flow
 
