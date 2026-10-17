@@ -76,7 +76,7 @@ Most endpoints accept and return JSON unless otherwise specified. When Basic Aut
 - Parameters:
   - required: none
   - optional:
-    - obfuscate (default: false)
+    - obfuscate (default: false): `true`, `false`, or a filter chain such as `"CZND"`. See [Obfuscation](https://github.com/aniqfakhrul/powerview.py/wiki/Obfuscation)
     - no_cache (default: false)
     - no_vuln_check (default: false)
 - Responses:
