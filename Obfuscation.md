@@ -261,7 +261,7 @@ The port matches upstream output bit for bit, except where upstream would corrup
 - Paged-search tracking keeps the last 1024 searches per connection.
 - Operations ldap3 re-sends while chasing a referral carry the same obfuscation. The referral connection's own bind and server-info reads happen before it can be hooked.
 
-Parity is verified by 2,800+ seeded test cases recorded from upstream and by a live A/B benchmark against the ldapx proxy; see `tools/ldapx` in the repository.
+Parity was verified with seeded differential tests against upstream and a live A/B benchmark against the ldapx proxy.
 
 ## Credits
 
